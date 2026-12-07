@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 2: Week 4</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #ce9639;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #ce9639;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #ce9639;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="home.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 2: WEEK 4</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. Congruent chords in a circle have congruent arcs. If arc AD measures 2<i>x</i>&deg; and arc DC measures (<i>x</i> + 40)&deg;, and chord AD is congruent to chord DC, what is the measure of arc AD?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1"><span>A. 40&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>C. 80&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>B. 60&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. 120&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Congruent chords have congruent arcs, so 2<i>x</i> = <i>x</i> + 40 and <i>x</i> = 40. Therefore, arc AD measures 2(40) = 80&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. A tangent segment of length 12 and a radius of length 9 meet at a right angle to form a right triangle. What is the length of the hypotenuse?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2" class="correct" checked><span>A. 15</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>C. 18</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>B. 21</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. 14</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                By the Pythagorean theorem, the hypotenuse is &radic;(9&sup2; + 12&sup2;) = &radic;225 = 15.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. Two tangent segments from the same exterior point are equal. If one is 11 and the other is <i>x</i>&sup2; + 2, what is the value of <i>x</i>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3"><span>A. 2</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>C. 5</span></label>
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>B. 3</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. 9</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Set the tangent lengths equal: <i>x</i>&sup2; + 2 = 11, so <i>x</i>&sup2; = 9. Since a length is positive, <i>x</i> = 3.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. Two secants intersect inside a circle and intercept arcs of 20&deg; and 30&deg;. What is the measure of the angle formed by the two secants?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4"><span>A. 10&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>C. 50&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>B. 25&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. 155&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                For two secants intersecting inside a circle, the angle measure is half the sum of the intercepted arcs: (20&deg; + 30&deg;) &divide; 2 = 25&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. Two secants intersect inside a circle and intercept arcs of 76&deg; and 88&deg;. What is the measure of the angle formed by the two secants?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5"><span>A. 12&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. 98&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>B. 82&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>D. 164&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                For two secants intersecting inside a circle, the angle measure is half the sum of the intercepted arcs: (76&deg; + 88&deg;) &divide; 2 = 82&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. Two secants intersect outside a circle and intercept arcs of 120&deg; and 50&deg;. What is the measure of the outside angle <i>x</i>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>A. 35&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. 85&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>B. 70&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. 170&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                For two secants intersecting outside a circle, the angle measure is half the difference of the intercepted arcs: (120&deg; &minus; 50&deg;) &divide; 2 = 35&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. Two secants intersect outside a circle. The outside angle is 62&deg; and the larger intercepted arc is 141&deg;. What is the smaller intercepted arc <i>x</i>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>A. 17&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>C. 124&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>B. 79&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>D. 203&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The difference between the intercepted arcs is twice the outside angle. Thus, 2(62&deg;) = 124&deg; and <i>x</i> = 141&deg; &minus; 124&deg; = 17&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. Two tangents intersect outside a circle and form an angle of 11&deg;. What is the measure of the major intercepted arc <i>x</i>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8"><span>A. 22&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>C. 191&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>B. 169&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. 338&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                For two tangents intersecting outside a circle, the outside angle is half the difference of the major and minor arcs. Since the arcs total 360&deg;, the major arc measures 180&deg; + 11&deg; = 191&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. A secant and a tangent intersect at the point of tangency. If the intercepted arc measures 110&deg;, what is the measure of the angle formed?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>A. 55&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. 220&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>B. 110&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>D. 250&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The angle formed by a tangent and a chord at the point of tangency is half its intercepted arc: 110&deg; &divide; 2 = 55&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. A secant and a tangent intersect at the point of tangency. If the intercepted arc measures 258&deg;, what is the measure of the angle formed?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10"><span>A. 102&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>C. 158&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>B. 129&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>D. 258&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The angle formed by a tangent and a chord at the point of tangency is half its intercepted arc: 258&deg; &divide; 2 = 129&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

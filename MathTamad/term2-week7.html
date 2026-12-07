@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 2: Week 7</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #ce9639;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #ce9639;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #ce9639;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="home.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 2: WEEK 7</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. Sketch the graph of <i>x</i>&sup2; + <i>y</i>&sup2; = 36. Determine the coordinates of the center and the radius of the circle.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1"><span>A. (0, 0); 36</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>C. (6, 6); 6</span></label>
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>B. (0, 0); 6</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. (0, 0); 18</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The equation x&sup2; + y&sup2; = r&sup2; has center (0, 0). Since r&sup2; = 36, the radius is r = 6.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. Sketch the graph of (<i>x</i> + 2)&sup2; + (<i>y</i> &minus; 3)&sup2; = 16. Determine the coordinates of the center and the radius of the circle.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2"><span>A. (2, &minus;3); 4</span></label>
+              <label class="choice-item"><input type="radio" name="q2" class="correct" checked><span>C. (&minus;2, 3); 4</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>B. (&minus;2, 3); 16</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. (2, 3); 4</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                In standard form, (<i>x</i> &minus; h)&sup2; + (<i>y</i> &minus; k)&sup2; = r&sup2;. Thus the center is (&minus;2, 3), and the radius is &radic;16 = 4.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. Determine the equation in center-radius form of a circle with center (3, &minus;7) that is tangent to the <i>y</i>-axis.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3"><span>A. (<i>x</i> &minus; 3)&sup2; + (<i>y</i> + 7)&sup2; = 49</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>C. (<i>x</i> + 3)&sup2; + (<i>y</i> &minus; 7)&sup2; = 9</span></label>
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>B. (<i>x</i> &minus; 3)&sup2; + (<i>y</i> + 7)&sup2; = 9</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. (<i>x</i> &minus; 3)&sup2; + (<i>y</i> &minus; 7)&sup2; = 9</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The radius is the center's distance from the <i>y</i>-axis: 3. Substituting center (3, &minus;7) and r&sup2; = 9 into standard form gives (<i>x</i> &minus; 3)&sup2; + (<i>y</i> + 7)&sup2; = 9.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. Determine the equation of a circle with center (&minus;7, 4) that is tangent to the <i>x</i>-axis.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4"><span>A. (<i>x</i> &minus; 7)&sup2; + (<i>y</i> + 4)&sup2; = 16</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>C. (<i>x</i> + 7)&sup2; + (<i>y</i> &minus; 4)&sup2; = 49</span></label>
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>B. (<i>x</i> + 7)&sup2; + (<i>y</i> &minus; 4)&sup2; = 16</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. (<i>x</i> + 7)&sup2; + (<i>y</i> + 4)&sup2; = 16</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The radius is the center's distance from the <i>x</i>-axis: 4, so r&sup2; = 16. The equation is (<i>x</i> + 7)&sup2; + (<i>y</i> &minus; 4)&sup2; = 16.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. A circle has center (14, &minus;4) and is tangent to the line <i>y</i> = &minus;7. Determine its equation in center-radius form.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>A. (<i>x</i> &minus; 14)&sup2; + (<i>y</i> + 4)&sup2; = 9</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. (<i>x</i> &minus; 14)&sup2; + (<i>y</i> + 4)&sup2; = 121</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>B. (<i>x</i> + 14)&sup2; + (<i>y</i> &minus; 4)&sup2; = 9</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>D. (<i>x</i> &minus; 14)&sup2; + (<i>y</i> &minus; 4)&sup2; = 9</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The radius is the distance from the center to the tangent line: |&minus;4 &minus; (&minus;7)| = 3, so r&sup2; = 9. The equation is (<i>x</i> &minus; 14)&sup2; + (<i>y</i> + 4)&sup2; = 9.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. Determine the equation of a circle with center (&minus;3, &minus;2) and radius 2.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6"><span>A. (<i>x</i> &minus; 3)&sup2; + (<i>y</i> &minus; 2)&sup2; = 4</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. (<i>x</i> + 3)&sup2; + (<i>y</i> + 2)&sup2; = 2</span></label>
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>B. (<i>x</i> + 3)&sup2; + (<i>y</i> + 2)&sup2; = 4</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. (<i>x</i> + 3)&sup2; + (<i>y</i> + 2)&sup2; = 16</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use (<i>x</i> &minus; h)&sup2; + (<i>y</i> &minus; k)&sup2; = r&sup2;. With h = &minus;3, k = &minus;2, and r = 2, the equation is (<i>x</i> + 3)&sup2; + (<i>y</i> + 2)&sup2; = 4.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. Determine the equation of a circle with center (4, 1) and radius 5.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7"><span>A. (<i>x</i> &minus; 4)&sup2; + (<i>y</i> &minus; 1)&sup2; = 5</span></label>
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>C. (<i>x</i> &minus; 4)&sup2; + (<i>y</i> &minus; 1)&sup2; = 25</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>B. (<i>x</i> + 4)&sup2; + (<i>y</i> + 1)&sup2; = 25</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>D. (<i>x</i> &minus; 4)&sup2; + (<i>y</i> + 1)&sup2; = 25</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Substituting center (4, 1) and r = 5 into standard form gives (<i>x</i> &minus; 4)&sup2; + (<i>y</i> &minus; 1)&sup2; = 5&sup2; = 25.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. Determine the equation of a circle with center (&minus;3, &minus;5) that is tangent to 12<i>x</i> + 5<i>y</i> &minus; 4 = 0.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8"><span>A. (<i>x</i> + 3)&sup2; + (<i>y</i> + 5)&sup2; = 5</span></label>
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>B. (<i>x</i> + 3)&sup2; + (<i>y</i> + 5)&sup2; = 25</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>C. (<i>x</i> &minus; 3)&sup2; + (<i>y</i> &minus; 5)&sup2; = 25</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. (<i>x</i> + 3)&sup2; + (<i>y</i> + 5)&sup2; = 169</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The radius is the point-to-line distance: |12(&minus;3) + 5(&minus;5) &minus; 4|/&radic;(12&sup2; + 5&sup2;) = 65/13 = 5. Thus the equation is (<i>x</i> + 3)&sup2; + (<i>y</i> + 5)&sup2; = 25.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. Determine the equation of a circle with center (4, 5) that is tangent to 3<i>x</i> &minus; 4<i>y</i> + 18 = 0.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9"><span>A. (<i>x</i> &minus; 4)&sup2; + (<i>y</i> &minus; 5)&sup2; = 2</span></label>
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>B. (<i>x</i> &minus; 4)&sup2; + (<i>y</i> &minus; 5)&sup2; = 4</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. (<i>x</i> + 4)&sup2; + (<i>y</i> + 5)&sup2; = 4</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>D. (<i>x</i> &minus; 4)&sup2; + (<i>y</i> &minus; 5)&sup2; = 10</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The radius is |3(4) &minus; 4(5) + 18|/&radic;(3&sup2; + (&minus;4)&sup2;) = 10/5 = 2. Therefore, the equation is (<i>x</i> &minus; 4)&sup2; + (<i>y</i> &minus; 5)&sup2; = 4.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. The equation <i>x</i>&sup2; + <i>y</i>&sup2; + <i>a</i><i>x</i> + <i>b</i><i>y</i> + 30 = 0 represents a circle. Its diameter has endpoints (&minus;2, &minus;12) and (4, 0). Determine <i>a</i> and <i>b</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10"><span>A. 2, &minus;12</span></label>
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>C. &minus;2, 12</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>B. 1, &minus;6</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>D. &minus;1, 6</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The center is the midpoint of the diameter endpoints: ((&minus;2 + 4)/2, (&minus;12 + 0)/2) = (1, &minus;6). In the general equation, the center is (&minus;<i>a</i>/2, &minus;<i>b</i>/2), so <i>a</i> = &minus;2 and <i>b</i> = 12.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

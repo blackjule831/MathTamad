@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 2: Week 6</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #ce9639;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #ce9639;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #ce9639;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="home.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 2: WEEK 6</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. Arc MAT is a minor arc of a circle, and tangents at M and T meet at Y. If &ang;MYT = 48&deg;, find &ang;TAM.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1"><span>A. 48&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>C. 114&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>B. 66&deg;</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. 132&deg;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The minor arc MT measures 180&deg; &minus; 48&deg; = 132&deg;, so the major arc MT measures 360&deg; &minus; 132&deg; = 228&deg;. Since &ang;TAM intercepts that major arc, &ang;TAM = 228&deg; &divide; 2 = 114&deg;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. SM and SA are tangent to circle W at M and A. RY touches the circle at T and meets SM at Y and SA at R. If SM = 14 cm, find the perimeter of triangle YRS.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2"><span>A. 14 cm</span></label>
+              <label class="choice-item"><input type="radio" name="q2" class="correct" checked><span>C. 28 cm</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>B. 21 cm</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. 42 cm</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Tangents from the same external point are equal. Using the tangent segments, the perimeter is (14 &minus; YT) + (YT + RT) + (14 &minus; RT) = 28 cm.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. Quadrilateral WXYZ circumscribes a circle. If XY = 8, YZ = 10, and WZ = 21, find WX.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3"><span>A. 17 units</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>C. 21 units</span></label>
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>B. 19 units</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. 23 units</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                For a quadrilateral circumscribed about a circle, opposite sides have equal sums: WX + YZ = XY + WZ. Thus, WX + 10 = 8 + 21, so WX = 19 units.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. Two tangents form a 50&deg; angle outside a circle of radius 10 in. Find the length of the smaller intercepted arc (round to the nearest hundredth, &pi; = 3.14).</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4"><span>A. 8.72 in</span></label>
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>B. 22.68 in</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>C. 45.36 in</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. 62.80 in</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The smaller arc measures 180&deg; &minus; 50&deg; = 130&deg;. Its length is (130&deg;/360&deg;) &times; 2 &times; 3.14 &times; 10 &asymp; 22.68 in.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. From point P outside a circle, a tangent is 6 in long and the chord part of the secant is 9 in long. How long is the whole secant?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5"><span>A. 3 in</span></label>
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>C. 12 in</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>B. 9 in</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>D. 15 in</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Let <i>x</i> be the external part of the secant. By the tangent-secant theorem, 6&sup2; = <i>x</i>(<i>x</i> + 9), so <i>x</i> = 3 in. The whole secant is 3 + 9 = 12 in.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. Two circles intersect and share a chord of length 16 ft. Their radii are 10 ft and 17 ft. Find the distance between their centers.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6"><span>A. 18 ft</span></label>
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>B. 21 ft</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. 27 ft</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. 33 ft</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Half the common chord is 8 ft. The perpendicular distances from the centers to the chord are &radic;(10&sup2; &minus; 8&sup2;) = 6 ft and &radic;(17&sup2; &minus; 8&sup2;) = 15 ft. The centers are 6 + 15 = 21 ft apart.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. The shortest distance from an outside point B to a circle is 6 in, and the greatest distance is 24 in. Find the length of the tangent from B.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7"><span>A. 9 in</span></label>
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>B. 12 in</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>C. 15 in</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>D. 18 in</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                If the nearest and farthest distances from B to the circle are 6 and 24, then the tangent length squared is their product: 6 &times; 24 = 144. The tangent length is &radic;144 = 12 in.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. Two secants PAB and PCD are drawn from outside point P. PB = 27 in, AB = 21 in, and PC = CD. Find PD.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8"><span>A. 9 in</span></label>
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>C. 18 in</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>B. 12 in</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. 27 in</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Since PB is the whole secant, PA = 27 &minus; 21 = 6 in. Let PC = CD = <i>x</i>, so PD = 2<i>x</i>. By the secant-secant theorem, 6 &times; 27 = <i>x</i>(2<i>x</i>), giving <i>x</i> = 9 and PD = 18 in.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. Find the area of a segment for a 120&deg; arc in a circle with a 6-in radius. Round to the nearest hundredth (&pi; = 3.14).</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9"><span>A. 15.59 in&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. 37.68 in&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>B. 22.09 in&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>D. 53.27 in&sup2;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Segment area = sector area &minus; triangle area = (120&deg;/360&deg;) &times; 3.14 &times; 6&sup2; &minus; (1/2) &times; 6&sup2; &times; sin(120&deg;) &asymp; 37.68 &minus; 15.59 = 22.09 in&sup2;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. A tangent and a secant are drawn from a point P outside a circle. The tangent is 6 in long and the chord part of the secant is 9 in long. How long is the secant?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>A. 12 in</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>C. 14 in</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>B. 13 in</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>D. 11 in</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Let <i>x</i> be the external part of the secant. By the tangent-secant theorem, 6&sup2; = <i>x</i>(<i>x</i> + 9), so <i>x</i>&sup2; + 9<i>x</i> &minus; 36 = 0 = (<i>x</i> + 12)(<i>x</i> &minus; 3). The external part is 3 in, so the whole secant is 3 + 9 = 12 in.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

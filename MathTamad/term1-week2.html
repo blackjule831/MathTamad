@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 1: Week 2</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #b7352c;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+
+    .frac span:first-child {
+      border-bottom: 1px solid currentColor;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #b7352c;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #c85b53;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="home.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 1: WEEK 2</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. When <i>x</i> =
+  <span class="frac"><span>1 + √2025</span><span>2</span></span>,
+  what is the numerical value of
+  (4<i>x</i><sup>2</sup> &minus; 4<i>x</i> &minus; 2023)<sup>2026</sup>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1"><span>A. 0</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>C. -1</span></label>
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>B. 1</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. 2026</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Multiply <i>x</i> =
+  <span class="frac"><span>1 + √2025</span><span>2</span></span>
+  by 2 to get 2<i>x</i> = 1 + √2025, so 2<i>x</i> &minus; 1 = √2025.
+  Squaring both sides gives 4<i>x</i><sup>2</sup> &minus; 4<i>x</i> + 1 = 2025,
+  which means 4<i>x</i><sup>2</sup> &minus; 4<i>x</i> = 2024.
+  Substituting this into the expression yields
+  (2024 &minus; 2023)<sup>2026</sup> = 1<sup>2026</sup> = 1.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. If <i>a</i>, <i>b</i>, and <i>c</i> are real numbers with
+  <span class="frac"><span><i>ab</i></span><span><i>a</i> + <i>b</i></span></span>
+  =
+  <span class="frac"><span>1</span><span>4</span></span>,
+  <span class="frac"><span><i>bc</i></span><span><i>b</i> + <i>c</i></span></span>
+  =
+  <span class="frac"><span>1</span><span>5</span></span>, and
+  <span class="frac"><span><i>ca</i></span><span><i>c</i> + <i>a</i></span></span>
+  =
+  <span class="frac"><span>1</span><span>7</span></span>,
+  then what is the value of
+  <span class="frac"><span><i>abc</i></span><span><i>ab</i> + <i>bc</i> + <i>ca</i></span></span>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2"><span>A. <span class="frac"><span>1</span><span>16</span></span></span></label>
+              <label class="choice-item"><input type="radio" name="q2" class="correct"><span>C. <span class="frac"><span>1</span><span>8</span></span></span>
+  </label>
+              <label class="choice-item"><input type="radio" name="q2"><span>B. 8</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. <span class="frac"><span>1</span><span>4</span></span></span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+               Take the reciprocal of each equation:
+  <span class="frac"><span><i>a</i> + <i>b</i></span><span><i>ab</i></span></span> = 4,
+  <span class="frac"><span><i>b</i> + <i>c</i></span><span><i>bc</i></span></span> = 5,
+  and
+  <span class="frac"><span><i>c</i> + <i>a</i></span><span><i>ac</i></span></span> = 7.
+  Adding them gives <span class="frac"><span>2(<i>ab</i> + <i>bc</i> + <i>ca</i>)</span><span><i>abc</i></span></span>
+  = 4 + 5 + 7 = 16, so <span class="frac"><span><i>ab</i> + <i>bc</i> + <i>ca</i></span><span><i>abc</i></span></span>
+  = 8. Taking the reciprocal yields <span class="frac"><span><i>abc</i></span><span><i>ab</i> + <i>bc</i> + <i>ca</i></span></span>
+  = <span class="frac"><span>1</span><span>8</span></span>.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. If <i>m</i> and <i>n</i> are two roots of
+  <i>x</i><sup>2</sup> &minus; 4<i>x</i> + 2 = 0, then what is the numerical
+  value of 3<i>m</i><sup>2</sup> + 5<i>n</i><sup>2</sup> &minus; 8<i>n</i> + 2010?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>A. 2042</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>C. 2048</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>B. 2056</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. 2074</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 Since <i>n</i> is a root,
+  <i>n</i><sup>2</sup> &minus; 4<i>n</i> + 2 = 0
+  &rArr; <i>n</i><sup>2</sup> &minus; 4<i>n</i> = &minus;2.
+  Using the sum of roots <i>m</i> + <i>n</i> = 4 and product of roots
+  <i>mn</i> = 2 in the identity
+  <i>m</i><sup>2</sup> + <i>n</i><sup>2</sup> =
+  (<i>m</i> + <i>n</i>)<sup>2</sup> &minus; 2<i>mn</i>,
+  we get <i>m</i><sup>2</sup> + <i>n</i><sup>2</sup> =
+  4<sup>2</sup> &minus; 2(2) = 12.
+  Rewrite the target expression as
+  3(<i>m</i><sup>2</sup> + <i>n</i><sup>2</sup>) +
+  2(<i>n</i><sup>2</sup> &minus; 4<i>n</i>) + 2010
+  = 3(12) + 2(&minus;2) + 2010 = 2042.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. If <i>a</i> + <i>b</i> + <i>c</i> = 6,
+  <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup> = 14,
+  and <i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> + <i>c</i><sup>3</sup> = 36,
+  find the value of <i>abc</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4"><span>A. -6</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>C. 12</span></label>
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>B.6</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. -12</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup>
+  = (<i>a</i> + <i>b</i> + <i>c</i>)<sup>2</sup>
+  &minus; 2(<i>ab</i> + <i>bc</i> + <i>ac</i>) to find
+  14 = 36 &minus; 2(<i>ab</i> + <i>bc</i> + <i>ac</i>)
+  &rArr; <i>ab</i> + <i>bc</i> + <i>ac</i> = 11. Next, substitute into <i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> + <i>c</i><sup>3</sup> &minus; 3<i>abc</i>
+  = (<i>a</i> + <i>b</i> + <i>c</i>)(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup>
+  &minus; <i>ab</i> &minus; <i>bc</i> &minus; <i>ac</i>) to get 36 &minus; 3<i>abc</i> = (6)(14 &minus; 11) = 18,
+  which solves to 3<i>abc</i> = 18 &rArr; <i>abc</i> = 6.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. If <i>x</i> = 2026(<i>a</i> &minus; <i>b</i>) + 4,
+  <i>y</i> = 2026(<i>b</i> &minus; <i>c</i>) + 5, and
+  <i>z</i> = 2026(<i>c</i> &minus; <i>a</i>) + 6, compute the numerical
+  value of <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup>,
+  given that <i>xy</i> + <i>yz</i> + <i>xz</i> = 50.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5"><span>A. 100</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. 225</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>B. 375</span></label>
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>D. 125</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Subtract (4x + 2) from x³ + 5x² + 9x in order to remove it from the equation. Then, divide x³ + 5x² + 5x - 2 with (x + 2) in order to isolate Q(x) and get the final answeAdd the three equations together:
+  <i>x</i> + <i>y</i> + <i>z</i>
+  = 2026(<i>a</i> &minus; <i>b</i> + <i>b</i> &minus; <i>c</i> + <i>c</i> &minus; <i>a</i>)
+  + (4 + 5 + 6) = 0 + 15 = 15. Using the identity <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup>
+  = (<i>x</i> + <i>y</i> + <i>z</i>)<sup>2</sup>&minus; 2(<i>xy</i> + <i>yz</i> + <i>xz</i>), we get 15<sup>2</sup> &minus; 2(50) = 225 &minus; 100 = 125.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. Simplify
+  <math>
+    <msqrt>
+      <mn>11</mn><mo>+</mo><msqrt><mn>112</mn></msqrt>
+    </msqrt>
+    <mo>&minus;</mo>
+    <msqrt>
+      <mn>11</mn><mo>&minus;</mo><msqrt><mn>112</mn></msqrt>
+    </msqrt>
+  </math>
+  using Abu Kamil&rsquo;s Method.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>A. 4</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. 7</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>B. 2</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. 12</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Rewrite
+  <math><msqrt><mn>112</mn></msqrt></math>
+  = 2<math><msqrt><mn>28</mn></msqrt></math>.
+  Using Abu Kamil&rsquo;s Method,
+  <math>
+    <msqrt>
+      <mi>a</mi><mo>+</mo><mi>b</mi><mo>&plusmn;</mo>
+      <mn>2</mn><msqrt><mi>ab</mi></msqrt>
+    </msqrt>
+    <mo>=</mo>
+    <msqrt><mi>a</mi></msqrt><mo>&plusmn;</mo><msqrt><mi>b</mi></msqrt>
+  </math>,
+  with 7 + 4 = 11 and 7 &times; 4 = 28, the expression becomes
+  <math>
+    <mo>(</mo><msqrt><mn>7</mn></msqrt><mo>+</mo><msqrt><mn>4</mn></msqrt><mo>)</mo>
+    <mo>&minus;</mo>
+    <mo>(</mo><msqrt><mn>7</mn></msqrt><mo>&minus;</mo><msqrt><mn>4</mn></msqrt><mo>)</mo>
+    <mo>=</mo><mn>2</mn><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>4</mn>
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. What is the value of
+  <math>
+    <msup>
+      <mrow>
+        <mo>(</mo><mn>6</mn><mo>+</mo><mn>2</mn>
+        <msqrt><mn>5</mn></msqrt><mo>)</mo>
+      </mrow>
+      <mfrac><mn>3</mn><mn>2</mn></mfrac>
+    </msup>
+    <mo>&minus;</mo>
+    <msup>
+      <mrow>
+        <mo>(</mo><mn>6</mn><mo>&minus;</mo><mn>2</mn>
+        <msqrt><mn>5</mn></msqrt><mo>)</mo>
+      </mrow>
+      <mfrac><mn>3</mn><mn>2</mn></mfrac>
+    </msup>
+    <mo>?</mo></p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7"><span>A. 16&radic;5</span></label>
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>C. 32</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>B. 2&radic;5</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>D. 16</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                First, apply Abu Kamil&rsquo;s Method to
+  <math>
+    <msqrt><mn>6</mn><mo>&plusmn;</mo><mn>2</mn><msqrt><mn>5</mn></msqrt></msqrt>
+    <mo>=</mo>
+    <msqrt>
+      <mn>5</mn><mo>+</mo><mn>1</mn><mo>&plusmn;</mo>
+      <mn>2</mn><msqrt><mn>5</mn><mo>&times;</mo><mn>1</mn></msqrt>
+    </msqrt>
+    <mo>=</mo>
+    <msqrt><mn>5</mn></msqrt><mo>&plusmn;</mo><mn>1</mn>
+  </math>.
+  Raising both to the 3rd power gives
+  <math>
+    <msup><mrow><mo>(</mo><msqrt><mn>5</mn></msqrt><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup>
+    <mo>&minus;</mo>
+    <msup><mrow><mo>(</mo><msqrt><mn>5</mn></msqrt><mo>&minus;</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup>.
+  </math>
+  Using
+  <math>
+    <msup><mi>x</mi><mn>3</mn></msup><mo>&minus;</mo><msup><mi>y</mi><mn>3</mn></msup>
+    <mo>=</mo>
+    <msup><mrow><mo>(</mo><mi>x</mi><mo>&minus;</mo><mi>y</mi><mo>)</mo></mrow><mn>3</mn></msup>
+    <mo>+</mo><mn>3</mn><mi>xy</mi><mo>(</mo><mi>x</mi><mo>&minus;</mo><mi>y</mi><mo>)</mo>
+  </math>,
+  where <i>x</i> &minus; <i>y</i> = 2 and
+  <i>xy</i> = 5 &minus; 1 = 4, we get
+  2<sup>3</sup> + 3(4)(2) = 8 + 24 = 32.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. If
+  <span class="frac"><span><i>a</i> &minus; 5</span><span>2020</span></span>
+  +
+  <span class="frac"><span><i>a</i> &minus; 4</span><span>2021</span></span>
+  +
+  <span class="frac"><span><i>a</i> &minus; 3</span><span>2022</span></span>
+  +
+  <span class="frac"><span><i>a</i> &minus; 2</span><span>2023</span></span>
+  = 4, then find the value of <i>a</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>A. 2025</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>C. 2023</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>B. 2027</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D.2026</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 Subtract 1 from each of the four fractions (which total 4):
+  (<span class="frac"><span><i>a</i> &minus; 5</span><span>2020</span></span> &minus; 1)
+  +
+  (<span class="frac"><span><i>a</i> &minus; 4</span><span>2021</span></span> &minus; 1)
+  +
+  (<span class="frac"><span><i>a</i> &minus; 3</span><span>2022</span></span> &minus; 1)
+  +
+  (<span class="frac"><span><i>a</i> &minus; 2</span><span>2023</span></span> &minus; 1)
+  = 0.
+  Simplifying each numerator gives
+  (<i>a</i> &minus; 2025)
+  (<span class="frac"><span>1</span><span>2020</span></span>
+  + <span class="frac"><span>1</span><span>2021</span></span>
+  + <span class="frac"><span>1</span><span>2022</span></span>
+  + <span class="frac"><span>1</span><span>2023</span></span>)
+  = 0, so <i>a</i> = 2025.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. If <i>a</i>, <i>b</i>, and <i>c</i> are natural numbers, find the number
+  of ordered triples (<i>a</i>, <i>b</i>, <i>c</i>) satisfying
+  2<sup><i>a</i></sup> + 2<sup><i>b</i></sup> + 2<sup><i>c</i></sup> = 84.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9"><span>A. 3</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. 5</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>B. 4</span></label>
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>D. 6</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 Express 84 as a sum of three powers of 2:
+  84 = 64 + 16 + 4 = 2<sup>6</sup> + 2<sup>4</sup> + 2<sup>2</sup>.
+  Thus, {<i>a</i>, <i>b</i>, <i>c</i>} = {2, 4, 6}.
+  Since all three exponents are distinct natural numbers, there are
+  3! = 6 ordered triples (<i>a</i>, <i>b</i>, <i>c</i>).
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. Given <i>x</i>, <i>y</i>, and <i>z</i> are distinct real numbers such that
+  <i>x</i> + <i>y</i> + <i>z</i> = 3<i>k</i>, where <i>k</i> &ne; 0,
+  find the numerical value of
+  <span class="frac">
+    <span>
+      (<i>x</i> &minus; <i>k</i>)<sup>2</sup> +
+      (<i>y</i> &minus; <i>k</i>)<sup>2</sup> +
+      (<i>z</i> &minus; <i>k</i>)<sup>2</sup>
+    </span>
+    <span>
+      (<i>x</i> &minus; <i>k</i>)(<i>y</i> &minus; <i>k</i>) +
+      (<i>y</i> &minus; <i>k</i>)(<i>z</i> &minus; <i>k</i>) +
+      (<i>z</i> &minus; <i>k</i>)(<i>x</i> &minus; <i>k</i>)
+    </span>
+  </span>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>A. &minus;2</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>C. <span class="frac"><span>&minus;1</span><span>2</span></span></span>
+  </label>
+              <label class="choice-item"><input type="radio" name="q10"><span>B. <span class="frac"><span>1</span><span>2</span></span></span>
+  </label>
+              <label class="choice-item"><input type="radio" name="q10"><span>D. 2</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 Let <i>u</i> = <i>x</i> &minus; <i>k</i>,
+  <i>v</i> = <i>y</i> &minus; <i>k</i>, and
+  <i>w</i> = <i>z</i> &minus; <i>k</i>.
+  Adding these three equations gives
+  <i>u</i> + <i>v</i> + <i>w</i>
+  = (<i>x</i> + <i>y</i> + <i>z</i>) &minus; 3<i>k</i>
+  = 3<i>k</i> &minus; 3<i>k</i> = 0.
+  Using the identity
+  (<i>u</i> + <i>v</i> + <i>w</i>)<sup>2</sup>
+  = <i>u</i><sup>2</sup> + <i>v</i><sup>2</sup> + <i>w</i><sup>2</sup>
+  + 2(<i>uv</i> + <i>vw</i> + <i>wu</i>), we get
+  0 = <i>u</i><sup>2</sup> + <i>v</i><sup>2</sup> + <i>w</i><sup>2</sup>
+  + 2(<i>uv</i> + <i>vw</i> + <i>wu</i>), so
+  <i>u</i><sup>2</sup> + <i>v</i><sup>2</sup> + <i>w</i><sup>2</sup>
+  = &minus;2(<i>uv</i> + <i>vw</i> + <i>wu</i>).
+  Substituting this into the numerator yields
+  <span class="frac">
+    <span>&minus;2(<i>uv</i> + <i>vw</i> + <i>wu</i>)</span>
+    <span><i>uv</i> + <i>vw</i> + <i>wu</i></span>
+  </span>
+  = &minus;2.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>
