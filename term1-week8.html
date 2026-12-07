@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 1: Week 8</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #b7352c;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #b7352c;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #c85b53;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 1: WEEK 8</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. Write a formula for the <i>n</i>th term of the arithmetic sequence
+  11, 15, 19, 23, &hellip;
+</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>A. <i>a</i><sub><i>n</i></sub> = 4<i>n</i> + 7</span></label>
+  <label class="choice-item"><input type="radio" name="q1"><span>C. <i>a</i><sub><i>n</i></sub> = 4<i>n</i> + 11</span></label>
+  <label class="choice-item"><input type="radio" name="q1"><span>B. <i>a</i><sub><i>n</i></sub> = 4<i>n</i> &minus; 7</span></label>
+  <label class="choice-item"><input type="radio" name="q1"><span>D. <i>a</i><sub><i>n</i></sub> = 7<i>n</i> + 4</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use <i>a</i><sub>n</sub> = <i>a</i><sub>1</sub> + (<i>n</i> &minus; 1)<i>d</i>
+  with <i>a</i><sub>1</sub> = 11 and <i>d</i> = 4:
+  <i>a</i><sub>n</sub> = 11 + (<i>n</i> &minus; 1)(4)
+  = 11 + 4<i>n</i> &minus; 4
+  = 4<i>n</i> + 7.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. What is the rule form of the arithmetic sequence 40, 34, 28, 22, &hellip;?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2"><span>A. <i>a</i><sub><i>n</i></sub> = &minus;6<i>n</i> + 40</span></label>
+              <label class="choice-item"><input type="radio" name="q2" class="correct" checked><span>B. <i>a</i><sub><i>n</i></sub> = &minus;6<i>n</i> + 46</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>C. <i>a</i><sub><i>n</i></sub> = 6<i>n</i> + 34</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. <i>a</i><sub><i>n</i></sub> = &minus;6<i>n</i> &minus; 46</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Substitute <i>a</i><sub>1</sub> = 40 and <i>d</i> = &minus;6 into
+                <i>a</i><sub>n</sub> = <i>a</i><sub>1</sub> + (<i>n</i> &minus; 1)<i>d</i>
+                to get <i>a</i><sub>n</sub> = 40 + (<i>n</i> &minus; 1)(&minus;6)
+                = 40 &minus; 6<i>n</i> + 6
+                = &minus;6<i>n</i> + 46.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. Find the 25th term of the arithmetic sequence 15, 19, 23, 27, &hellip;</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3"><span>A. 115</span></label>
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>C. 111</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>B. 107</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. 119</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use <i>a</i><sub>n</sub> = <i>a</i><sub>1</sub> + (<i>n</i> &minus; 1)<i>d</i>
+                with <i>a</i><sub>1</sub> = 15, <i>n</i> = 25, and <i>d</i> = 4:
+                <i>a</i><sub>25</sub> = 15 + (25 &minus; 1)(4) = 15 + 96 = 111.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">
+              4. Given the sequence
+              <math><mfrac><mn>1</mn><mn>5</mn></mfrac></math>,
+              <math><mfrac><mn>2</mn><mn>5</mn></mfrac></math>,
+              <math><mfrac><mn>3</mn><mn>5</mn></mfrac></math>, &hellip;,
+              find the 30th term.
+            </p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4"><span>A. <math><mfrac><mn>31</mn><mn>5</mn></mfrac></math></span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>C. 5</span></label>
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>B. 6</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. <math><mfrac><mn>29</mn><mn>5</mn></mfrac></math></span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Substitute <i>a</i><sub>1</sub> =
+                <math><mfrac><mn>1</mn><mn>5</mn></mfrac></math>,
+                <i>n</i> = 30, and <i>d</i> =
+                <math><mfrac><mn>1</mn><mn>5</mn></mfrac></math>
+                into <i>a</i><sub>n</sub> = <i>a</i><sub>1</sub> + (<i>n</i> &minus; 1)<i>d</i>:
+                <i>a</i><sub>30</sub> =
+                <math><mfrac><mn>1</mn><mn>5</mn></mfrac></math>
+                + (29)
+                <math><mfrac><mn>1</mn><mn>5</mn></mfrac></math>
+                = <math><mfrac><mn>30</mn><mn>5</mn></mfrac></math>
+                = 6.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. In the arithmetic sequence 5, 11, 17, 23, &hellip;, which term is 119?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5"><span>A. 19th term</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. 21st term</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>B. 18th term</span></label>
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>D. 20th term</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Set 119 = 5 + (<i>n</i> &minus; 1)(6).
+                Subtracting 5 gives 114 = 6(<i>n</i> &minus; 1),
+                dividing by 6 gives 19 = <i>n</i> &minus; 1,
+                so <i>n</i> = 20.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. Find the 15th term of an arithmetic sequence whose 3rd term is 20 and 7th term is 44.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>A. 92</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. 86</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>B. 98</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. 80</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Subtract <i>a</i><sub>7</sub> &minus; <i>a</i><sub>3</sub> to find
+                4<i>d</i> = 44 &minus; 20 = 24 &rArr; <i>d</i> = 6.
+                Then <i>a</i><sub>15</sub> = <i>a</i><sub>7</sub> + 8<i>d</i>
+                = 44 + 8(6) = 44 + 48 = 92.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. Insert three arithmetic means between 8 and 40.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7"><span>A. 14, 22, 30</span></label>
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>C. 16, 24, 32</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>B. 18, 26, 34</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>D. 15, 23, 31</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                With <i>a</i><sub>1</sub> = 8 and <i>a</i><sub>5</sub> = 40,
+                use 4<i>d</i> = 40 &minus; 8 = 32 &rArr; <i>d</i> = 8.
+                Adding 8 repeatedly gives the three means: 16, 24, 32.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">
+              8. Find the value of <i>a</i> when the arithmetic mean of
+              <i>a</i> + 5 and <i>a</i> + 1 is 2<i>a</i> + 7.
+            </p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8"><span>A. 4</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>C. &minus;2</span></label>
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>B. &minus;4</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. 2</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use
+                <math>
+                  <mfrac>
+                    <mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub></mrow>
+                    <mn>2</mn>
+                  </mfrac>
+                  <mo>=</mo><msub><mi>a</mi><mn>2</mn></msub>
+                </math>:
+                <math>
+                  <mfrac>
+                    <mrow>
+                      <mo>(</mo><mi>a</mi><mo>+</mo><mn>5</mn><mo>)</mo>
+                      <mo>+</mo>
+                      <mo>(</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo>)</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </mfrac>
+                  <mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>7</mn>
+                </math>
+                &rArr; 2<i>a</i> + 6 = 4<i>a</i> + 14
+                &rArr; &minus;8 = 2<i>a</i>
+                &rArr; <i>a</i> = &minus;4.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">
+              9. Find the 4th term of an arithmetic sequence whose first three terms are
+              <i>x</i> + 2, 2020, and <i>x</i> + 12.
+            </p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>A. 2030</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. 2020</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>B. 2026</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>D. 2025</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Find the middle term using
+                <math>
+                  <mfrac>
+                    <mrow>
+                      <mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo>
+                      <mo>+</mo>
+                      <mo>(</mo><mi>x</mi><mo>+</mo><mn>12</mn><mo>)</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </mfrac>
+                  <mo>=</mo><mn>2020</mn>
+                </math>
+                &rArr; <i>x</i> + 7 = 2020 &rArr; <i>x</i> = 2013.
+                Thus, the first three terms are 2015, 2020, 2025 (<i>d</i> = 5),
+                so the 4th term is 2025 + 5 = 2030 (<i>Choice A</i>).
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. Find the sum of the first 40 positive integers.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10"><span>A. 1640</span></label>
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>C. 820</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>B. 800</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>D. 410</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use the sum formula <i>S</i><sub><i>n</i></sub> =
+                <i>n</i>(<i>n</i> + 1) &divide; 2:
+                <i>S</i><sub>40</sub> = 40(41) &divide; 2 = 820.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

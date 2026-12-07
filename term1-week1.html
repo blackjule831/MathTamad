@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 1: Week 1</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #b7352c;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #b7352c;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #c85b53;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 1: WEEK 1</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. What is Q(x) in (x + 2) Q(x) + (4x + 2) = x³ + 5x² + 9x?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>A. x² + 3x - 1</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>C. 2x² + 4x - 5</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>B. 2x² + 4x - 1</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. x² + 3x - 5</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Subtract (4x + 2) from x³ + 5x² + 9x in order to remove it from the equation. Then, divide x³ + 5x² + 5x - 2 with (x + 2) in order to isolate Q(x) and get the final answer.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. Find the value of
+<math>
+  <msup><mi>m</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <mfrac>
+    <mn>1</mn>
+    <msup><mi>m</mi><mn>2</mn></msup>
+  </mfrac>
+</math>
+<span>if</span>
+<math>
+  <mi>m</mi>
+  <mo>-</mo>
+  <mfrac><mn>1</mn><mi>m</mi></mfrac>
+  <mo>=</mo>
+  <mn>4</mn>
+</math>.
+</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2"><span>A. 16</span></label>
+              <label class="choice-item"><input type="radio" name="q2" class="correct"><span>C. 18</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>B. 17</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. 20</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+Use the identity
+<math>
+  <msup><mi>x</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac>
+  <mo>=</mo>
+  <msup>
+    <mrow>
+      <mo>(</mo>
+      <mi>x</mi>
+      <mo>-</mo>
+      <mfrac><mn>1</mn><mi>x</mi></mfrac>
+      <mo>)</mo>
+    </mrow>
+    <mn>2</mn>
+  </msup>
+  <mo>+</mo>
+  <mn>2</mn>
+</math>.
+Substitute 4 for
+<math>
+  <mrow>
+    <mo>(</mo>
+    <mi>x</mi>
+    <mo>-</mo>
+    <mfrac><mn>1</mn><mi>x</mi></mfrac>
+    <mo>)</mo>
+  </mrow>
+</math>
+to get
+<math>
+  <msup><mn>4</mn><mn>2</mn></msup>
+  <mo>+</mo><mn>2</mn>
+  <mo>=</mo><mn>16</mn>
+  <mo>+</mo><mn>2</mn>
+  <mo>=</mo><mn>18</mn>
+</math>.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. What is the value of
+<math>
+  <msup><mi>m</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <mfrac><mn>1</mn><msup><mi>m</mi><mn>2</mn></msup></mfrac>
+</math>
+if
+<math>
+  <mi>m</mi><mo>+</mo>
+  <mfrac><mn>1</mn><mi>m</mi></mfrac><mo>=</mo><mn>5</mn>
+</math>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>A. 23</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>C. 27</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>B. 25</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. 21</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use the identity
+<math>
+  <msup><mi>x</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <mfrac>
+    <mn>1</mn>
+    <msup><mi>x</mi><mn>2</mn></msup>
+  </mfrac>
+  <mo>=</mo>
+  <msup>
+    <mrow>
+      <mo>(</mo>
+      <mi>x</mi>
+      <mo>+</mo>
+      <mfrac><mn>1</mn><mi>x</mi></mfrac>
+      <mo>)</mo>
+    </mrow>
+    <mn>2</mn>
+  </msup>
+  <mo>-</mo>
+  <mn>2</mn>
+</math>.
+Substitute 5 for
+<math>
+  <mo>(</mo>
+  <mi>x</mi>
+  <mo>+</mo>
+  <mfrac><mn>1</mn><mi>x</mi></mfrac>
+  <mo>)</mo>
+</math>
+to get
+<math>
+  <msup><mn>5</mn><mn>2</mn></msup>
+  <mo>-</mo>
+  <mn>2</mn>
+  <mo>=</mo>
+  <mn>25</mn>
+  <mo>-</mo>
+  <mn>2</mn>
+  <mo>=</mo>
+  <mn>23</mn>
+</math>.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. What is the value of
+<math>
+  <msup><mi>x</mi><mn>3</mn></msup>
+  <mo>+</mo>
+  <msup><mi>y</mi><mn>3</mn></msup>
+</math>
+<span>if</span>
+<math>
+  <mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>6</mn>
+</math>
+<span>and</span>
+<math>
+  <mi>xy</mi><mo>=</mo><mn>4</mn>
+</math>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>A. 144</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>C. 152</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>B. 169</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. 121</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+Use the identity
+<math>
+  <msup><mi>x</mi><mn>3</mn></msup>
+  <mo>+</mo>
+  <msup><mi>y</mi><mn>3</mn></msup>
+  <mo>=</mo>
+  <msup>
+    <mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow>
+    <mn>3</mn>
+  </msup>
+  <mo>-</mo>
+  <mn>3</mn><mi>x</mi><mi>y</mi>
+  <mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow>
+</math>.
+Substitute
+<math><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>6</mn></math>
+and
+<math><mi>xy</mi><mo>=</mo><mn>4</mn></math>
+to get
+<math>
+  <msup><mn>6</mn><mn>3</mn></msup>
+  <mo>-</mo><mn>3</mn><mo>(</mo><mn>4</mn><mo>)</mo><mo>(</mo><mn>6</mn><mo>)</mo>
+  <mo>=</mo><mn>216</mn><mo>-</mo><mn>72</mn>
+  <mo>=</mo><mn>144</mn>
+</math>.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. Find the value of
+<math>
+  <msup><mi>x</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <msup><mi>y</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <msup><mi>z</mi><mn>2</mn></msup>
+</math>
+<span>if</span>
+<math>
+  <mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi>
+  <mo>=</mo><mn>7</mn>
+</math>
+<span>and</span>
+<math>
+  <mi>xy</mi><mo>+</mo><mi>yz</mi><mo>+</mo><mi>xz</mi>
+  <mo>=</mo><mn>10</mn>
+</math>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>A. 29</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. 30</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>B. 28</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>D. 31</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+Use the identity
+<math>
+  <msup><mi>a</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <msup><mi>b</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <msup><mi>c</mi><mn>2</mn></msup>
+  <mo>=</mo>
+  <msup>
+    <mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>)</mo></mrow>
+    <mn>2</mn>
+  </msup>
+  <mo>-</mo>
+  <mn>2</mn>
+  <mo>(</mo><mi>ab</mi><mo>+</mo><mi>bc</mi><mo>+</mo><mi>ac</mi><mo>)</mo>
+</math>.
+Substitute the given values to get
+<math>
+  <msup><mn>7</mn><mn>2</mn></msup>
+  <mo>-</mo><mn>2</mn><mo>(</mo><mn>10</mn><mo>)</mo>
+  <mo>=</mo><mn>49</mn><mo>-</mo><mn>20</mn>
+  <mo>=</mo><mn>29</mn>
+</math>.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. What is the value of
+<math>
+  <msup><mi>x</mi><mn>6</mn></msup>
+  <mo>+</mo>
+  <msup><mi>y</mi><mn>6</mn></msup>
+</math>
+<span>if</span>
+<math>
+  <mi>x</mi><mo>=</mo>
+  <msqrt>
+    <mrow><mn>3</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow>
+  </msqrt>
+</math>
+<span>and</span>
+<math>
+  <mi>y</mi><mo>=</mo>
+  <msqrt>
+    <mrow><mn>3</mn><mo>-</mo><msqrt><mn>3</mn></msqrt></mrow>
+  </msqrt>
+</math>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6"><span>A. 216</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. 324</span></label>
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>B. 108</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. 432</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+First, find
+<math>
+  <msup><mi>x</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <msup><mi>y</mi><mn>2</mn></msup>
+  <mo>=</mo>
+  <mo>(</mo><mn>3</mn><mo>+</mo><msqrt><mn>3</mn></msqrt><mo>)</mo>
+  <mo>+</mo>
+  <mo>(</mo><mn>3</mn><mo>-</mo><msqrt><mn>3</mn></msqrt><mo>)</mo>
+  <mo>=</mo><mn>6</mn>
+</math>
+<span>and</span>
+<math>
+  <msup><mi>x</mi><mn>2</mn></msup>
+  <msup><mi>y</mi><mn>2</mn></msup>
+  <mo>=</mo>
+  <mo>(</mo><mn>3</mn><mo>+</mo><msqrt><mn>3</mn></msqrt><mo>)</mo>
+  <mo>(</mo><mn>3</mn><mo>-</mo><msqrt><mn>3</mn></msqrt><mo>)</mo>
+  <mo>=</mo><mn>9</mn><mo>-</mo><mn>3</mn><mo>=</mo><mn>6</mn>
+</math>.
+Then apply the identity
+<math>
+  <msup><mi>x</mi><mn>6</mn></msup>
+  <mo>+</mo>
+  <msup><mi>y</mi><mn>6</mn></msup>
+  <mo>=</mo>
+  <msup>
+    <mrow>
+      <mo>(</mo>
+      <msup><mi>x</mi><mn>2</mn></msup>
+      <mo>+</mo>
+      <msup><mi>y</mi><mn>2</mn></msup>
+      <mo>)</mo>
+    </mrow>
+    <mn>3</mn>
+  </msup>
+  <mo>-</mo>
+  <mn>3</mn>
+  <msup><mi>x</mi><mn>2</mn></msup>
+  <msup><mi>y</mi><mn>2</mn></msup>
+  <mo>(</mo>
+  <msup><mi>x</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <msup><mi>y</mi><mn>2</mn></msup>
+  <mo>)</mo>
+</math>
+to get
+<math>
+  <msup><mn>6</mn><mn>3</mn></msup>
+  <mo>-</mo><mn>3</mn><mo>(</mo><mn>6</mn><mo>)</mo><mo>(</mo><mn>6</mn><mo>)</mo>
+  <mo>=</mo><mn>216</mn><mo>-</mo><mn>108</mn>
+  <mo>=</mo><mn>108</mn>
+</math>.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. If
+<math>
+  <mi>x</mi>
+  <mo>+</mo>
+  <mfrac><mn>1</mn><mi>x</mi></mfrac>
+  <mo>=</mo>
+  <mn>6</mn>
+</math>,
+then what is the value of
+<math>
+  <mfrac>
+    <mrow>
+      <msup><mi>x</mi><mn>2</mn></msup>
+      <mo>+</mo><mn>4</mn><mi>x</mi>
+      <mo>+</mo><mn>1</mn>
+    </mrow>
+    <mrow>
+      <msup><mi>x</mi><mn>2</mn></msup>
+      <mo>+</mo><mn>9</mn><mi>x</mi>
+      <mo>+</mo><mn>1</mn>
+    </mrow>
+  </mfrac>
+</math>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7"><span>A.  <math><mfrac><mn>4</mn><mn>9</mn></mfrac></math></span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>C. <math><mfrac><mn>3</mn><mn>5</mn></mfrac></math></span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>B. <math><mfrac><mn>5</mn><mn>8</mn></mfrac></math></span></label>
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>D. <math><mfrac><mn>2</mn><mn>3</mn></mfrac></math></span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+Divide both the numerator and the denominator by <math><mi>x</mi></math> to rewrite the expression as
+<math>
+  <mfrac>
+    <mrow>
+      <mo>(</mo>
+      <mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac>
+      <mo>)</mo>
+      <mo>+</mo><mn>4</mn>
+    </mrow>
+    <mrow>
+      <mo>(</mo>
+      <mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac>
+      <mo>)</mo>
+      <mo>+</mo><mn>9</mn>
+    </mrow>
+  </mfrac>
+</math>.
+Substitute
+<math>
+  <mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac>
+  <mo>=</mo><mn>6</mn>
+</math>
+to get
+<math>
+  <mfrac>
+    <mrow><mn>6</mn><mo>+</mo><mn>4</mn></mrow>
+    <mrow><mn>6</mn><mo>+</mo><mn>9</mn></mrow>
+  </mfrac>
+  <mo>=</mo>
+  <mfrac><mn>10</mn><mn>15</mn></mfrac>
+  <mo>=</mo>
+  <mfrac><mn>2</mn><mn>3</mn></mfrac>
+</math>.
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. Find a quadratic equation that has two roots of
+<math>
+  <msup><mi>m</mi><mn>2</mn></msup>
+  <mo>+</mo>
+  <mfrac><mn>1</mn><msup><mi>m</mi><mn>2</mn></msup></mfrac>
+</math>
+and
+<math>
+  <msup><mi>m</mi><mn>3</mn></msup>
+  <mo>+</mo>
+  <mfrac><mn>1</mn><msup><mi>m</mi><mn>3</mn></msup></mfrac>
+</math>
+<span>if</span>
+<math>
+  <mi>m</mi><mo>+</mo><mfrac><mn>1</mn><mi>m</mi></mfrac>
+  <mo>=</mo><mn>4</mn>
+</math>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>A. <i>x</i><sup>2</sup> &minus; 66<i>x</i> + 728 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>C. <i>x</i><sup>2</sup> &minus; 52<i>x</i> + 728 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>B. <i>x</i><sup>2</sup> + 66<i>x</i> + 728 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. <i>x</i><sup>2</sup> &minus; 66<i>x</i> &minus; 728 = 0</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                <style>
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.85em;
+    line-height: 1.1;
+  }
+
+  .frac span:first-child {
+    border-bottom: 1px solid;
+  }
+</style>
+
+<p>
+  Use <i>x</i><sup>2</sup> +
+  <span class="frac"><span>1</span><span><i>x</i><sup>2</sup></span></span>
+  = (<i>x</i> +
+  <span class="frac"><span>1</span><span><i>x</i></span></span>)<sup>2</sup> − 2
+  to get the first root: 4<sup>2</sup> − 2 = 14. Use <i>x</i><sup>3</sup> +
+  <span class="frac"><span>1</span><span><i>x</i><sup>3</sup></span></span>
+  = (<i>x</i> +
+  <span class="frac"><span>1</span><span><i>x</i></span></span>)<sup>3</sup>
+  − 3(<i>x</i> +
+  <span class="frac"><span>1</span><span><i>x</i></span></span>)
+  to get the second root: 4<sup>3</sup> − 3(4) = 52. Finally, plug the sum of roots (14 + 52 = 66) and product of roots
+  (14 × 52 = 728) into<i>x</i><sup>2</sup> − (sum)<i>x</i> + (product) = 0 to get <i>x</i><sup>2</sup> − 66<i>x</i> + 728 = 0.
+</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. If <i>a</i> + <i>b</i> + <i>c</i> = 9 and
+  <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup> = 35,
+  what is the value of <i>ab</i> + <i>bc</i> + <i>ac</i>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>A. 23</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. 28</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>B. 27</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>D. 25</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use the identity
+  (<i>a</i> + <i>b</i> + <i>c</i>)<sup>2</sup>
+  = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> + <i>c</i><sup>2</sup>
+  + 2(<i>ab</i> + <i>bc</i> + <i>ac</i>). Substitute the given values to get
+  9<sup>2</sup> = 35 + 2(<i>ab</i> + <i>bc</i> + <i>ac</i>),
+  which simplifies to 81 &minus; 35 = 2(<i>ab</i> + <i>bc</i> + <i>ac</i>),
+  or 46 &divide; 2 = 23.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. What is the value of <i>x</i> +
+  <span class="frac"><span>1</span><span><i>x</i></span></span>
+  if <i>x</i><sup>2</sup> +
+  <span class="frac"><span>1</span><span><i>x</i><sup>2</sup></span></span>
+  = 34 and <i>x</i> &gt; 0?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10"><span>A. 32</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>C. 13</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>B. 9</span></label>
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>D. 6</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 Use the identity
+  (<i>x</i> +
+  <span class="frac"><span>1</span><span><i>x</i></span></span>)<sup>2</sup>
+  = <i>x</i><sup>2</sup> +
+  <span class="frac"><span>1</span><span><i>x</i><sup>2</sup></span></span>
+  + 2. Substitute 34 to get
+  (<i>x</i> +
+  <span class="frac"><span>1</span><span><i>x</i></span></span>)<sup>2</sup>
+  = 34 + 2 = 36, and take the positive square root to get 6.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

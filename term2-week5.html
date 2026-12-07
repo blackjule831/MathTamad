@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 2: Week 5</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #ce9639;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #ce9639;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #ce9639;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 2: WEEK 5</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. Two chords cross in a circle. One chord is split into <i>x</i> and 8, and the other into 12 and 9. Find <i>x</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1"><span>A. 10.5 units</span></label>
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>C. 13.5 units</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>B. 12 units</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. 15 units</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                By the intersecting chords theorem, <i>x</i> &times; 8 = 12 &times; 9. Thus, 8<i>x</i> = 108 and <i>x</i> = 13.5 units.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. Two chords cross in a circle. One chord is cut into two equal parts of length <i>x</i>, and the other chord is cut into parts of 25 and 4. Find <i>x</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2"><span>A. 8 units</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>C. 12.5 units</span></label>
+              <label class="choice-item"><input type="radio" name="q2" class="correct" checked><span>B. 10 units</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. 50 units</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                By the intersecting chords theorem, <i>x</i> &times; <i>x</i> = 25 &times; 4, so <i>x</i>&sup2; = 100. Since a length is positive, <i>x</i> = 10 units.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. Two chords cross in a circle. One chord has segments <i>x</i> and 6, and the other has segments 15 and 5. Find <i>x</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3"><span>A. 10 units</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>C. 15 units</span></label>
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>B. 12.5 units</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. 18 units</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                By the intersecting chords theorem, <i>x</i> &times; 6 = 15 &times; 5, so 6<i>x</i> = 75 and <i>x</i> = 12.5 units.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. Two secants meet outside a circle. One secant has an outside segment of 8 and an inside segment of <i>x</i>. The other has an outside segment of 10 and an inside segment of 24. Find <i>x</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4"><span>A. 26.5 units</span></label>
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>C. 34.5 units</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>B. 30 units</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. 42.5 units</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use the secant-secant theorem: 8(8 + <i>x</i>) = 10(10 + 24) = 340. Then 8<i>x</i> = 276, so <i>x</i> = 34.5 units.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. A tangent and a secant meet outside a circle. The tangent has length <i>x</i>, the external portion of the secant is 16, and the internal portion is 25. Find <i>x</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5"><span>A. 20 units</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. 16&radic;41 units</span></label>
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>B. 4&radic;41 units</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>D. 656 units</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                By the tangent-secant theorem, <i>x</i>&sup2; = 16(16 + 25) = 656. Therefore, <i>x</i> = &radic;656 = 4&radic;41 units.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. A tangent of length 10 meets a secant outside a circle. The outside portion of the secant is <i>y</i> and the chord portion inside is 15. Find <i>y</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6"><span>A. 4 units</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. 10 units</span></label>
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>B. 5 units</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. 20 units</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                By the tangent-secant theorem, 10&sup2; = <i>y</i>(<i>y</i> + 15). Thus, <i>y</i>&sup2; + 15<i>y</i> &minus; 100 = 0 = (<i>y</i> + 20)(<i>y</i> &minus; 5), giving the positive length <i>y</i> = 5 units.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. Find the arc length of a 70&deg; arc in a circle with radius 8 m. Round to the nearest hundredth.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7"><span>A. 6.28 m</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>C. 11.45 m</span></label>
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>B. 9.77 m</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>D. 19.55 m</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Arc length is <i>s</i> = (70&deg;/360&deg;) &times; 2&pi;(8) &asymp; 9.77 m.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. Find the area of a sector with a 60&deg; arc and a radius of 6 cm. Round to the nearest hundredth (use &pi; = 3.14).</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8"><span>A. 9.42 cm&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>C. 37.68 cm&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>B. 18.84 cm&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. 113.04 cm&sup2;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Sector area = (60&deg;/360&deg;) &times; 3.14 &times; 6&sup2; = 18.84 cm&sup2;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. Find the area of a segment for a 110&deg; arc in a circle with radius 12 cm. Round to the nearest hundredth (use &pi; = 3.14).</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9"><span>A. 67.66 cm&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. 138.16 cm&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>B. 70.50 cm&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>D. 205.82 cm&sup2;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Segment area = sector area &minus; triangle area = (110&deg;/360&deg;) &times; 3.14 &times; 12&sup2; &minus; (1/2) &times; 12&sup2; &times; sin(110&deg;) &asymp; 138.16 &minus; 67.66 = 70.50 cm&sup2;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. A sprinkler on a golf course fairway is set to spray over a distance of 70 feet and rotate through an angle of 120&deg;. What is the area of the fairway that it waters?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10"><span>A. 4327&pi;/3 ft&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>C. 9800&pi;/27 ft&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>B. 4900&pi;/3 ft&sup2;</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>D. 9800&pi;/31 ft&sup2;</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The watered area is the 120&deg; sector: (120&deg;/360&deg;) &times; &pi; &times; 70&sup2; = 4900&pi;/3 ft&sup2;.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

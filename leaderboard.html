@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MathTamad - Leaderboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: #fffefa;
+    color: #292820;
+}
+
+.page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.navbar {
+    min-height: 82px;
+    background-color: #fffefa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    gap: 20px;
+}
+
+.nav-logo {
+    font-size: 27px;
+    line-height: 0.85;
+    font-weight: bold;
+    text-align: center;
+    border-left: 5px solid #286344;
+    border-right: 5px solid #286344;
+    padding: 3px 5px;
+    text-shadow: 2px 2px 3px #aaa;
+    white-space: nowrap;
+}
+
+.nav-logo .math {
+    color: #fff9e6;
+}
+
+.nav-logo .tamad {
+    color: #286344;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links a {
+    color: #292820;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: bold;
+    position: relative;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 8px;
+    background-color: #86a696;
+    border-radius: 10px;
+    bottom: -25px;
+    left: 0;
+}
+
+.profile {
+    width: 55px;
+    height: 55px;
+    border: 2px solid #292820;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #292820;
+    flex-shrink: 0;
+}
+
+.profile svg {
+    width: 65%;
+    height: 65%;
+}
+
+.hero {
+    min-height: 410px;
+    background-color: #444444;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 5%;
+    gap: 20px;
+}
+
+.hero-content {
+    width: 60%;
+}
+
+.hero-content h1 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(90px, 15vw, 190px);
+    line-height: 0.85;
+    margin: 0;
+    color: #fff9e6;
+    font-weight: bold;
+}
+
+.hero-content h2 {
+    font-size: clamp(65px, 10vw, 135px);
+    line-height: 1;
+    margin: 15px 0 0;
+    color: #286344;
+}
+
+.hero-image {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 370px;
+    height: auto;
+    object-fit: contain;
+}
+
+.leaderboard-section {
+    margin: 30px;
+    padding: 10px 4% 40px;
+    border-left: 7px solid #286344;
+}
+
+.leaderboard-box {
+    background-color: #7b8952;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    border-radius: 22px;
+    box-shadow: 7px 8px 18px #aaa;
+    min-height: 500px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #286344 #7b8952;
+}
+
+.leaderboard-title {
+    text-align: center;
+    color: #fff9e6;
+    font-size: clamp(45px, 8vw, 100px);
+    margin: 0 0 20px;
+    text-shadow: 4px 4px 5px #555;
+}
+
+.leaderboard-list {
+    width: 100%;
+}
+
+.leaderboard-row {
+    min-height: 51px;
+    border-top: 2px solid #526d42;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto auto;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 15px;
+    color: #fff9e6;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+}
+
+.leaderboard-row span {
+    white-space: nowrap;
+}
+
+.leaderboard-row .student-name {
+    text-align: left;
+}
+
+.leaderboard-row .student-section {
+    text-align: left;
+}
+
+.leaderboard-row .student-points {
+    text-align: right;
+}
+
+.leaderboard-row .student-rank {
+    text-align: right;
+    min-width: 65px;
+}
+
+@media screen and (max-width: 650px) {
+    .navbar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .profile {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nav-links a.active::after {
+        bottom: -10px;
+        height: 4px;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 35px 5%;
+    }
+
+    .hero-content {
+        width: 60%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(55px, 12vw, 90px);
+    }
+
+    .hero-content h2 {
+        font-size: clamp(40px, 9vw, 65px);
+    }
+
+    .hero-image {
+        width: 40%;
+    }
+
+    .leaderboard-section {
+        margin: 15px;
+        padding: 15px 3%;
+    }
+
+    .leaderboard-box {
+        padding: 15px;
+        min-height: 350px;
+    }
+
+    .leaderboard-title {
+        font-size: 42px;
+    }
+
+    .leaderboard-row {
+        grid-template-columns: 1.2fr 1fr auto auto;
+        gap: 8px;
+        padding: 8px 5px;
+        font-size: 11px;
+        min-height: 45px;
+    }
+
+    .leaderboard-row .student-rank {
+        min-width: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <header class="navbar">
+
+        <div class="nav-logo">
+            <span class="math">MATH</span><br>
+            <span class="tamad">TAMAD</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="challenges.html">CHALLENGES</a>
+            <a href="leaderboard.html" class="active">LEADERBOARD</a>
+        </nav>
+
+        <div class="profile" title="User Profile">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+            </svg>
+        </div>
+
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>MATH</h1>
+            <h2>TAMAD</h2>
+        </div>
+
+        <div class="hero-image">
+            <img src="logo.png.png"
+                 alt="MathTamad illustration">
+        </div>
+
+    </section>
+
+    <section class="leaderboard-section">
+
+        <div class="leaderboard-box">
+
+            <h1 class="leaderboard-title">Leaderboard</h1>
+
+            <div class="leaderboard-list">
+
+                <div class="leaderboard-row">
+                    <span class="student-name">1. GRACE FABELLO</span>
+                    <span class="student-section">10 - EINSTEIN</span>
+                    <span class="student-points">256 PTS.</span>
+                    <span class="student-rank">FIRST</span>
+                </div>
+
+                <div class="leaderboard-row">
+                    <span class="student-name">1. GRACE FABELLO</span>
+                    <span class="student-section">10 - EINSTEIN</span>
+                    <span class="student-points">256 PTS.</span>
+                    <span class="student-rank">FIRST</span>
+                </div>
+
+                <div class="leaderboard-row">
+                    <span class="student-name">1. GRACE FABELLO</span>
+                    <span class="student-section">10 - EINSTEIN</span>
+                    <span class="student-points">256 PTS.</span>
+                    <span class="student-rank">FIRST</span>
+                </div>
+
+                <div class="leaderboard-row">
+                    <span class="student-name">1. GRACE FABELLO</span>
+                    <span class="student-section">10 - EINSTEIN</span>
+                    <span class="student-points">256 PTS.</span>
+                    <span class="student-rank">FIRST</span>
+                </div>
+
+                <div class="leaderboard-row">
+                    <span class="student-name">1. GRACE FABELLO</span>
+                    <span class="student-section">10 - EINSTEIN</span>
+                    <span class="student-points">256 PTS.</span>
+                    <span class="student-rank">FIRST</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

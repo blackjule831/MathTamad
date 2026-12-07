@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 3: Week 4</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #9ba549;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #9ba549;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #9ba549;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 3: WEEK 4</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. If 4<sup><i>x</i></sup> + 2<sup><i>x</i> &minus; 1</sup> = 1/2, what is the value of <i>x</i>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1"><span>A. 1</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>B. 0</span></label>
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>C. &minus;1</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. &minus;1/2</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Let <i>u</i> = 2<sup><i>x</i></sup>. Then 4<sup><i>x</i></sup> = <i>u</i>&sup2; and 2<sup><i>x</i> &minus; 1</sup> = <i>u</i>/2, so 2<i>u</i>&sup2; + <i>u</i> &minus; 1 = 0. Factoring gives (2<i>u</i> &minus; 1)(<i>u</i> + 1) = 0. Since <i>u</i> = 2<sup><i>x</i></sup> &gt; 0, <i>u</i> = 1/2, and therefore <i>x</i> = &minus;1. C is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. If the polynomial <i>f</i>(<i>x</i>) has zeros 5, &minus;2, and 1, and a <i>y</i>-intercept of &minus;15, what is <i>f</i>(<i>x</i>) in factored form?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2" class="correct" checked><span>A. <i>f</i>(<i>x</i>) = &minus;3/2(<i>x</i> &minus; 5)(<i>x</i> + 2)(<i>x</i> &minus; 1)</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>B. <i>f</i>(<i>x</i>) = 3/2(<i>x</i> &minus; 5)(<i>x</i> + 2)(<i>x</i> &minus; 1)</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>C. <i>f</i>(<i>x</i>) = (<i>x</i> &minus; 5)(<i>x</i> + 2)(<i>x</i> &minus; 1) &minus; 15</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. <i>f</i>(<i>x</i>) = &minus;15(<i>x</i> &minus; 5)(<i>x</i> + 2)(<i>x</i> &minus; 1)</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The zeros give <i>f</i>(<i>x</i>) = <i>a</i>(<i>x</i> &minus; 5)(<i>x</i> + 2)(<i>x</i> &minus; 1). Using the y-intercept, <i>f</i>(0) = 10<i>a</i> = &minus;15, so <i>a</i> = &minus;3/2. Therefore, A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. If log<sub><i>x</i> + 1</sub>(1/16) = &minus;2/3, what is <i>x</i>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3"><span>A. 64</span></label>
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>B. 63</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>C. 7</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. 8</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Rewrite in exponential form: (<i>x</i> + 1)<sup>&minus;2/3</sup> = 1/16. Raising both sides to the power &minus;3/2 gives <i>x</i> + 1 = 64, so <i>x</i> = 63. This satisfies the logarithm base restrictions, so B is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. Find the vertex of the parabola <i>y</i> = 4<i>x</i>&sup2; + 3<i>x</i> &minus; 1.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4"><span>A. (&minus;3/8, 25/16)</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>B. (3/8, &minus;25/16)</span></label>
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>C. (&minus;3/8, &minus;25/16)</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. (3/8, 25/16)</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The vertex x-coordinate is &minus;<i>b</i>/(2<i>a</i>) = &minus;3/8. Substituting gives <i>y</i> = 4(&minus;3/8)&sup2; + 3(&minus;3/8) &minus; 1 = &minus;25/16. Thus, the vertex is (&minus;3/8, &minus;25/16), or C.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. If tan <i>x</i> = &minus;4/3 and the terminal side of angle <i>x</i> in standard position lies in Quadrant II, find sin 2<i>x</i>.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5"><span>A. 7/25</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>B. 24/25</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. &minus;7/25</span></label>
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>D. &minus;24/25</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                In Quadrant II, take <i>x</i>-coordinate &minus;3 and <i>y</i>-coordinate 4, giving radius 5. Thus sin <i>x</i> = 4/5 and cos <i>x</i> = &minus;3/5. Using sin 2<i>x</i> = 2 sin <i>x</i> cos <i>x</i> gives &minus;24/25, so D is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. Find the value(s) of <i>k</i> for which the minimum value of <i>y</i> = 4<i>x</i>&sup2; &minus; 2<i>k</i><i>x</i> + 7 is equal to the maximum value of <i>y</i> = <i>k</i> &minus; 4<i>x</i> &minus; <i>x</i>&sup2;.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>A. &minus;6 or 2</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>B. &minus;8 or 8/5</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. 6 or &minus;2</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. &minus;6 only</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The minimum of 4<i>x</i>&sup2; &minus; 2<i>k</i><i>x</i> + 7 occurs at <i>x</i> = <i>k</i>/4 and equals 7 &minus; <i>k</i>&sup2;/4. The maximum of <i>k</i> &minus; 4<i>x</i> &minus; <i>x</i>&sup2; occurs at <i>x</i> = &minus;2 and equals <i>k</i> + 4. Equating gives <i>k</i>&sup2; + 4<i>k</i> &minus; 12 = 0, so <i>k</i> = &minus;6 or 2. A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. What is the probability that a card drawn from a standard deck of playing cards is a diamond or a jack?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7"><span>A. 13/4</span></label>
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>B. 4/13</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>C. 1/4</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>D. 1/13</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                There are 13 diamonds and 4 jacks, with the Jack of Diamonds counted in both groups. By inclusion-exclusion there are 13 + 4 &minus; 1 = 16 favorable cards, so the probability is 16/52 = 4/13. B is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. If 4<sup><i>x</i></sup> + 2<sup><i>x</i> &minus; 1</sup> = 1/2, what is the value of 9<sup><i>x</i></sup> &minus; 1?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>A. &minus;8/9</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>B. 0</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>C. 8/9</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. 8</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Let <i>u</i> = 2<sup><i>x</i></sup>. Then <i>u</i>&sup2; + <i>u</i>/2 = 1/2, so 2<i>u</i>&sup2; + <i>u</i> &minus; 1 = 0. The positive solution is <i>u</i> = 1/2, giving <i>x</i> = &minus;1. Therefore, 9<sup><i>x</i></sup> &minus; 1 = 1/9 &minus; 1 = &minus;8/9, or A.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. If 3<sup><i>x</i> + 2</sup> = 27, what is the value of <i>x</i>?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9"><span>A. 0</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>B. 2</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. 3</span></label>
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>D. 1</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Since 27 = 3&sup3;, equate exponents: <i>x</i> + 2 = 3, so <i>x</i> = 1. D is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. What is the remainder when <i>x</i>&sup3; &minus; 2<i>x</i>&sup2; + 4<i>x</i> &minus; 5 is divided by <i>x</i> &minus; 2?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>A. 3</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>B. 5</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>C. &minus;1</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>D. 7</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                By the Remainder Theorem, evaluate at <i>x</i> = 2: 2&sup3; &minus; 2(2&sup2;) + 4(2) &minus; 5 = 3. Therefore, A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

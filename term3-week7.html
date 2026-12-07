@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 3: Week 7</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #9ba549;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #9ba549;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #9ba549;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 3: WEEK 7</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1. Determine the gradient of a horizontal line.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>A. 0</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>B. Undefined</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>C. 1</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. &minus;1</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                A horizontal line has rise 0, so its gradient (rise/run) is 0. Therefore, A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. Calculate 5&sup0;.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2" class="correct" checked><span>A. 1</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>B. 0</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>C. 5</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. Undefined</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Any nonzero number raised to the power 0 equals 1. Thus, 5&sup0; = 1, so A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. Evaluate log<sub>3</sub>(1).</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>A. 0</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>B. 1</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>C. 3</span></label>
+              <label class="choice-item"><input type="radio" name="q3"><span>D. Undefined</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Since 3&sup0; = 1, log<sub>3</sub>(1) = 0. Therefore, A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. Identify the roots of <i>f</i>(<i>x</i>) = (<i>x</i> &minus; 2)(<i>x</i> + 4).</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>A. 2 and &minus;4</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>B. &minus;2 and 4</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>C. 2 and 4</span></label>
+              <label class="choice-item"><input type="radio" name="q4"><span>D. &minus;2 and &minus;4</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Set each factor equal to zero: <i>x</i> &minus; 2 = 0 gives <i>x</i> = 2, and <i>x</i> + 4 = 0 gives <i>x</i> = &minus;4. Thus, A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. If a fair coin is tossed, what is the probability that it will land with Heads facing up?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>A. 1/2</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>B. 1/4</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. 1</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>D. 0</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                There is 1 favorable outcome (Heads) out of 2 equally likely outcomes, so the probability is 1/2. A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. Identify the <i>y</i>-intercept of <i>f</i>(<i>x</i>) = 3<i>x</i>&sup2; &minus; 4<i>x</i> + 7.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>A. 7</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>B. 3</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>C. &minus;4</span></label>
+              <label class="choice-item"><input type="radio" name="q6"><span>D. 0</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Set <i>x</i> = 0 to find the y-intercept: <i>f</i>(0) = 3(0)&sup2; &minus; 4(0) + 7 = 7. A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. Evaluate cos(0&deg;).</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>A. 1</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>B. 0</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>C. &minus;1</span></label>
+              <label class="choice-item"><input type="radio" name="q7"><span>D. 1/2</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                On the unit circle, the x-coordinate at 0&deg; is 1, so cos(0&deg;) = 1. A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. Solve 2<i>x</i> &minus; 6 = 10.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>A. 8</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>B. 2</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>C. 4</span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. 16</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Add 6 to both sides to get 2<i>x</i> = 16, then divide by 2 to find <i>x</i> = 8. A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. Evaluate <i>f</i>(&minus;3) for <i>f</i>(<i>x</i>) = <i>x</i>&sup2;.</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>A. 9</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>B. &minus;9</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>C. 6</span></label>
+              <label class="choice-item"><input type="radio" name="q9"><span>D. &minus;6</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Substitute &minus;3 for <i>x</i>: <i>f</i>(&minus;3) = (&minus;3)&sup2; = 9. A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. What is the total of the angles within a triangle?</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>A. 180 degrees</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>B. 360 degrees</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>C. 90 degrees</span></label>
+              <label class="choice-item"><input type="radio" name="q10"><span>D. 270 degrees</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                The interior angles of any triangle sum to 180 degrees. Therefore, A is correct.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

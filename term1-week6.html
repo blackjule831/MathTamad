@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Term 1: Week 6</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid #286344;
+      border-right: 5px solid #286344;
+      padding: 3px 5px;
+      color: #292820;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      line-height: 0.95;
+      text-shadow: 2px 2px 3px #aaa;
+      white-space: nowrap;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+      color: #fff9e6;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2cqw 3.5cqw;
+      background-color: #ffffff;
+    }
+
+    header a.logo-link {
+      text-decoration: none;
+      color: #3a3a3a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 3cqw;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-size: 2.4cqw;
+      font-weight: 500;
+      letter-spacing: 0.1cqw;
+      padding-bottom: 0.4cqw;
+    }
+
+    nav a.active {
+      border-bottom: 0.4cqw solid #444444;
+      color: #111111;
+    }
+
+    .profile-icon {
+      width: 4.8cqw;
+      height: 4.8cqw;
+      border: 0.35cqw solid #444444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.82;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      margin-top: 0.12em;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 30cqw;
+      height: 30cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 4.5cqw 5.5cqw 10cqw;
+    }
+
+    .week-banner {
+      background-color: #b7352c;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      letter-spacing: 0.2cqw;
+      padding: 2.2cqw 4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+      margin-bottom: 4.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      font-size: 2.4cqw;
+      color: #ffffff;
+      text-decoration: none;
+      border: 0.3cqw solid rgba(255, 255, 255, 0.7);
+      padding: 0.8cqw 2cqw;
+      border-radius: 1cqw;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5cqw;
+    }
+
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .question-card {
+      width: 100%;
+      background: linear-gradient(180deg, #f9f8f6 0%, #efede8 100%);
+      border-radius: 2cqw;
+      padding: 3.2cqw 3.8cqw 2.5cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.16);
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #222222;
+    }
+
+    .question-text {
+      font-size: 2.8cqw;
+      font-weight: 500;
+      margin-bottom: 2.2cqw;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.6cqw 2cqw;
+      font-size: 2.6cqw;
+      margin-bottom: 1.2cqw;
+    }
+
+    .choice-item {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding-bottom: 0.3cqw;
+      border-bottom: 0.45cqw solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .choice-item input {
+      display: none;
+    }
+
+    .choice-item:has(input:checked) {
+      border-bottom-color: #b7352c;
+      font-weight: 700;
+    }
+
+    .choice-item:has(input.correct:checked) {
+      border-bottom-color: #5b6e58;
+    }
+
+    details.explanation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    summary.explanation-toggle {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8cqw;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin-top: -1cqw;
+      margin-left: auto;
+    }
+
+    summary.explanation-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .exp-chevron {
+      width: 3.6cqw;
+      height: 3.6cqw;
+      stroke: #222222;
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details.explanation-box[open] .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    .explanation-content {
+      width: 78%;
+      margin-top: 2.2cqw;
+      background-color: #c85b53;
+      color: #1e1413;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.5cqw;
+      line-height: 1.4;
+      padding: 2.8cqw 3.2cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.2);
+    }
+        .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <a href="challenges.html" class="logo-link">
+        <div class="logo-badge">
+          <span class="top">MATH</span>
+          <span class="bottom">TAMAD</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <div class="week-banner">
+        <span>TERM 1: WEEK 6</span>
+        <a href="challenges.html" class="back-link">&larr; TERMS</a>
+      </div>
+
+      <div class="question-list">
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">1.Find a second-degree polynomial equation whose roots are
+  <math><mfrac><mn>3</mn><mn>4</mn></mfrac></math> and
+  <math><mfrac><mn>2</mn><mn>5</mn></mfrac></math>.
+</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q1"><span>A. 20<i>x</i><sup>2</sup> + 23<i>x</i> + 6 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q1" class="correct" checked><span>C. 20<i>x</i><sup>2</sup> &minus; 23<i>x</i> + 6 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>B. 20<i>x</i><sup>2</sup> &minus; 17<i>x</i> + 6 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q1"><span>D. 20<i>x</i><sup>2</sup> &minus; 23<i>x</i> &minus; 6 = 0</span></label>
+              </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Use Vieta's Rule:
+  <i>x</i><sup>2</sup> &minus; (<i>r</i><sub>1</sub> + <i>r</i><sub>2</sub>)<i>x</i>
+  + <i>r</i><sub>1</sub><i>r</i><sub>2</sub> = 0.
+  The sum of the roots is
+  <math><mfrac><mn>3</mn><mn>4</mn></mfrac></math>
+  +
+  <math><mfrac><mn>2</mn><mn>5</mn></mfrac></math>
+  =
+  <math><mfrac><mn>23</mn><mn>20</mn></mfrac></math>,
+  and their product is
+  (<math><mfrac><mn>3</mn><mn>4</mn></mfrac></math>)
+  (<math><mfrac><mn>2</mn><mn>5</mn></mfrac></math>)
+  =
+  <math><mfrac><mn>6</mn><mn>20</mn></mfrac></math>.
+  Substituting these into
+  <i>x</i><sup>2</sup> &minus;
+  <math><mfrac><mn>23</mn><mn>20</mn></mfrac></math><i>x</i>
+  +
+  <math><mfrac><mn>6</mn><mn>20</mn></mfrac></math>
+  = 0 and multiplying the entire equation by 20 gives
+  20<i>x</i><sup>2</sup> &minus; 23<i>x</i> + 6 = 0.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">2. Find a third-degree polynomial equation whose zeros are 2, &minus;5, and 4.
+</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q2" class="correct" checked><span>A. <i>x</i><sup>3</sup> &minus; <i>x</i><sup>2</sup> &minus; 22<i>x</i> + 40 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>C. <i>x</i><sup>3</sup> + <i>x</i><sup>2</sup> &minus; 22<i>x</i> &minus; 40 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>B. <i>x</i><sup>3</sup> &minus; <i>x</i><sup>2</sup> + 22<i>x</i> + 40 = 0</span></label>
+              <label class="choice-item"><input type="radio" name="q2"><span>D. <i>x</i><sup>3</sup> &minus; 11<i>x</i><sup>2</sup> &minus; 22<i>x</i> + 40 = 0</span></label>
+              </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 Apply Vieta's Rule:
+  <i>x</i><sup>3</sup>
+  &minus; (<i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub>)<i>x</i><sup>2</sup>
+  + (<i>r</i><sub>1</sub><i>r</i><sub>2</sub> + <i>r</i><sub>1</sub><i>r</i><sub>3</sub> + <i>r</i><sub>2</sub><i>r</i><sub>3</sub>)<i>x</i>
+  &minus; <i>r</i><sub>1</sub><i>r</i><sub>2</sub><i>r</i><sub>3</sub> = 0.
+  Compute
+  <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub> = 2 &minus; 5 + 4 = 1,
+  <i>r</i><sub>1</sub><i>r</i><sub>2</sub> + <i>r</i><sub>1</sub><i>r</i><sub>3</sub> + <i>r</i><sub>2</sub><i>r</i><sub>3</sub>
+  = (2)(&minus;5) + (2)(4) + (&minus;5)(4) = &minus;22,
+  and
+  <i>r</i><sub>1</sub><i>r</i><sub>2</sub><i>r</i><sub>3</sub> = (2)(&minus;5)(4) = &minus;40.
+  Substituting gives
+  <i>x</i><sup>3</sup> &minus; <i>x</i><sup>2</sup> &minus; 22<i>x</i> + 40 = 0.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">3. Let <i>r</i> and <i>s</i> be the roots of
+  3<i>x</i><sup>2</sup> &minus; 15<i>x</i> &minus; 18 = 0.
+  Compute
+  <math><mfrac><mn>12</mn><mi>r</mi></mfrac></math>
+  +
+  <math><mfrac><mn>12</mn><mi>s</mi></mfrac></math>.
+</p>
+            <div class="choices-grid">
+             <label class="choice-item"><input type="radio" name="q3"><span>A. 10</span></label>
+             <label class="choice-item"><input type="radio" name="q3"><span>C. &minus;6</span></label>
+             <label class="choice-item"><input type="radio" name="q3" class="correct" checked><span>B. &minus;10</span></label>
+             <label class="choice-item"><input type="radio" name="q3"><span>D. 6</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 div class="explanation-content">
+  Using Vieta's Formula, the sum is
+  <i>r</i> + <i>s</i> =
+  &minus;
+  <math><mfrac><mrow>&minus;15</mrow><mn>3</mn></mfrac></math>
+  = 5,
+  and the product is
+  <i>rs</i> =
+  <math><mfrac><mrow>&minus;18</mrow><mn>3</mn></mfrac></math>
+  = &minus;6.
+  Rewrite the expression as
+  <math>
+    <mfrac>
+      <mrow>12(<i>r</i> + <i>s</i>)</mrow>
+      <i>rs</i>
+    </mfrac>
+  </math>
+  and substitute to get
+  <math><mfrac><mrow>12(5)</mrow><mrow>&minus;6</mrow></mfrac></math>
+  =
+  <math><mfrac><mn>60</mn><mrow>&minus;6</mrow></mfrac></math>
+  = &minus;10.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">4. Let <i>p</i> and <i>q</i> be the roots of
+  5<i>x</i><sup>2</sup> &minus; 35<i>x</i> &minus; 15 = 0.
+  Compute (<i>p</i> &minus; 4)(<i>q</i> &minus; 4).
+</p>
+            <div class="choices-grid">
+                <label class="choice-item"><input type="radio" name="q4"><span>A. 41</span></label>
+                <label class="choice-item"><input type="radio" name="q4" class="correct" checked><span>C. &minus;15</span></label>
+                <label class="choice-item"><input type="radio" name="q4"><span>B. 13</span></label>
+                <label class="choice-item"><input type="radio" name="q4"><span>D. &minus;41</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 Find the sum:
+  <i>p</i> + <i>q</i> =
+  &minus;<math><mfrac><mrow>&minus;35</mrow><mn>5</mn></mfrac></math>
+  = 7,
+  and the product:
+  <i>pq</i> =
+  <math><mfrac><mrow>&minus;15</mrow><mn>5</mn></mfrac></math>
+  = &minus;3.
+  Expand (<i>p</i> &minus; 4)(<i>q</i> &minus; 4)
+  = <i>pq</i> &minus; 4(<i>p</i> + <i>q</i>) + 16
+  and substitute the values to get
+  &minus;3 &minus; 4(7) + 16
+  = &minus;3 &minus; 28 + 16
+  = &minus;15.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">5. The roots of <i>x</i><sup>2</sup> &minus; 8<i>x</i> &minus; 5 = 0 are
+  <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>.
+  Evaluate (3<i>x</i><sub>1</sub> + 2)(3<i>x</i><sub>2</sub> + 2).
+</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q5" class="correct" checked><span>A. 7</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>C. 97</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>B. &minus;41</span></label>
+              <label class="choice-item"><input type="radio" name="q5"><span>D. 55</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Using Vieta's Formula,
+  <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = 8
+  and <i>x</i><sub>1</sub><i>x</i><sub>2</sub> = &minus;5.
+  Expand
+  (3<i>x</i><sub>1</sub> + 2)(3<i>x</i><sub>2</sub> + 2)
+  = 9<i>x</i><sub>1</sub><i>x</i><sub>2</sub>
+  + 6(<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub>) + 4
+  and substitute to get
+  9(&minus;5) + 6(8) + 4
+  = &minus;45 + 48 + 4
+  = 7.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">6. The roots of 2<i>x</i><sup>2</sup> &minus; 11<i>x</i> &minus; 4 = 0 are
+  <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>. Evaluate
+  <math><mfrac><mn>1</mn><msub><mi>x</mi><mn>1</mn></msub></mfrac></math>
+  +
+  <math><mfrac><mn>1</mn><msub><mi>x</mi><mn>2</mn></msub></mfrac></math>.
+</p>
+            <div class="choices-grid">
+               <label class="choice-item"><input type="radio" name="q6"><span>A. <math><mfrac><mn>11</mn><mn>4</mn></mfrac></math></span></label>
+               <label class="choice-item"><input type="radio" name="q6"><span>C. &minus;<math><mfrac><mn>4</mn><mn>11</mn></mfrac></math></span></label>
+               <label class="choice-item"><input type="radio" name="q6"><span>B. <math><mfrac><mn>4</mn><mn>11</mn></mfrac></math></span></label>
+               <label class="choice-item"><input type="radio" name="q6" class="correct" checked><span>D. &minus;<math><mfrac><mn>11</mn><mn>4</mn></mfrac></math></span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 From 2<i>x</i><sup>2</sup> &minus; 11<i>x</i> &minus; 4 = 0,
+  the sum of the roots is
+  <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> =
+  <math><mfrac><mn>11</mn><mn>2</mn></mfrac></math>
+  and the product is
+  <i>x</i><sub>1</sub><i>x</i><sub>2</sub> =
+  <math><mfrac><mrow>&minus;4</mrow><mn>2</mn></mfrac></math>
+  = &minus;2.
+  Combine the fractions:
+  <math>
+    <mfrac><mn>1</mn><msub><mi>x</mi><mn>1</mn></msub></mfrac>
+  </math>
+  +
+  <math>
+    <mfrac><mn>1</mn><msub><mi>x</mi><mn>2</mn></msub></mfrac>
+  </math>
+  =
+  <math>
+    <mfrac>
+      <mrow><msub><mi>x</mi><mn>2</mn></msub> + <msub><mi>x</mi><mn>1</mn></msub></mrow>
+      <mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow>
+    </mfrac>
+  </math>
+  =
+  <math>
+    <mfrac>
+      <mfrac><mn>11</mn><mn>2</mn></mfrac>
+      <mrow>&minus;2</mrow>
+    </mfrac>
+  </math>
+  = &minus;<math><mfrac><mn>11</mn><mn>4</mn></mfrac></math>.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">7. The roots of <i>x</i><sup>2</sup> &minus; 6<i>x</i> &minus; 3 = 0 are
+  <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>.
+  Evaluate (4<i>x</i><sub>1</sub> &minus; 5)(4<i>x</i><sub>2</sub> &minus; 5).
+</p>
+            <div class="choices-grid">
+             <label class="choice-item"><input type="radio" name="q7"><span>A. 143</span></label>
+             <label class="choice-item"><input type="radio" name="q7" class="correct" checked><span>C. &minus;143</span></label>
+             <label class="choice-item"><input type="radio" name="q7"><span>B. &minus;97</span></label>
+             <label class="choice-item"><input type="radio" name="q7"><span>D. 97</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                 Find
+  <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = 6
+  and <i>x</i><sub>1</sub><i>x</i><sub>2</sub> = &minus;3.
+  Expand
+  (4<i>x</i><sub>1</sub> &minus; 5)(4<i>x</i><sub>2</sub> &minus; 5)
+  = 16<i>x</i><sub>1</sub><i>x</i><sub>2</sub>
+  &minus; 20(<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub>) + 25
+  and substitute to get
+  16(&minus;3) &minus; 20(6) + 25
+  = &minus;48 &minus; 120 + 25
+  = &minus;143.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">8. If the roots of
+  2<i>x</i><sup>2</sup> &minus; 5<i>x</i> + <i>p</i><sup>2</sup> + <i>q</i><sup>2</sup> = 0
+  are <i>p</i> and <i>q</i>, then find
+  <i>p</i><sup>2</sup> + <i>q</i><sup>2</sup>.
+</p>
+            <div class="choices-grid">
+              <label class="choice-item"><input type="radio" name="q8"><span>A. <math><mfrac><mn>25</mn><mn>4</mn></mfrac></math></span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>C. <math><mfrac><mn>25</mn><mn>2</mn></mfrac></math></span></label>
+              <label class="choice-item"><input type="radio" name="q8" class="correct" checked><span>B. <math><mfrac><mn>25</mn><mn>8</mn></mfrac></math></span></label>
+              <label class="choice-item"><input type="radio" name="q8"><span>D. <math><mfrac><mn>5</mn><mn>8</mn></mfrac></math></span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                Using Vieta's Formula, the sum is
+  <i>p</i> + <i>q</i> =
+  <math><mfrac><mn>5</mn><mn>2</mn></mfrac></math>
+  and the product is
+  <i>pq</i> =
+  <math>
+    <mfrac>
+      <mrow><msup><mi>p</mi><mn>2</mn></msup> + <msup><mi>q</mi><mn>2</mn></msup></mrow>
+      <mn>2</mn>
+    </mfrac>
+  </math>.
+  Substitute both into the identity
+  <i>p</i><sup>2</sup> + <i>q</i><sup>2</sup>
+  = (<i>p</i> + <i>q</i>)<sup>2</sup> &minus; 2<i>pq</i>
+  to get
+  <math>
+    <msup><mi>p</mi><mn>2</mn></msup> + <msup><mi>q</mi><mn>2</mn></msup>
+    =
+    <msup>
+      <mrow><mo>(</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>)</mo></mrow>
+      <mn>2</mn>
+    </msup>
+    &minus; 2
+    <mo>(</mo>
+    <mfrac>
+      <mrow><msup><mi>p</mi><mn>2</mn></msup> + <msup><mi>q</mi><mn>2</mn></msup></mrow>
+      <mn>2</mn>
+    </mfrac>
+    <mo>)</mo>
+    =
+    <mfrac><mn>25</mn><mn>4</mn></mfrac>
+    &minus; (<msup><mi>p</mi><mn>2</mn></msup> + <msup><mi>q</mi><mn>2</mn></msup>).
+  </math>
+  Adding (<i>p</i><sup>2</sup> + <i>q</i><sup>2</sup>) to both sides gives
+  <math>
+    <mn>2</mn>
+    <mo>(</mo>
+    <msup><mi>p</mi><mn>2</mn></msup> + <msup><mi>q</mi><mn>2</mn></msup>
+    <mo>)</mo>
+    =
+    <mfrac><mn>25</mn><mn>4</mn></mfrac>
+  </math>,
+  so
+  <i>p</i><sup>2</sup> + <i>q</i><sup>2</sup> =
+  <math><mfrac><mn>25</mn><mn>8</mn></mfrac></math>.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">9. If <i>a</i> and <i>b</i> are the zeros of the polynomial
+  <i>x</i><sup>2</sup> &minus; <i>px</i> + 36 and
+  <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = 28,
+  then what are the possible values of <i>p</i>?
+</p>
+            <div class="choices-grid">
+               <label class="choice-item"><input type="radio" name="q9" class="correct" checked><span>A. <i>p</i> = &plusmn;10</span></label>
+               <label class="choice-item"><input type="radio" name="q9"><span>C. <i>p</i> = &plusmn;8</span></label>
+               <label class="choice-item"><input type="radio" name="q9"><span>B. <i>p</i> = &plusmn;6</span></label>
+               <label class="choice-item"><input type="radio" name="q9"><span>D. <i>p</i> = &plusmn;12</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                By Vieta's Formula, <i>a</i> + <i>b</i> = <i>p</i> and <i>ab</i> = 36.
+  Substitute into
+  <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>
+  = (<i>a</i> + <i>b</i>)<sup>2</sup> &minus; 2<i>ab</i>
+  to get 28 = <i>p</i><sup>2</sup> &minus; 2(36),
+  which simplifies to 28 = <i>p</i><sup>2</sup> &minus; 72
+  &rArr; <i>p</i><sup>2</sup> = 100.
+  Taking the square root gives <i>p</i> = &plusmn;10.
+              </div>
+            </details>
+          </div>
+        </div>
+
+         <div class="question-block">
+          <div class="question-card">
+            <p class="question-text">10. If <i>r</i><sub>1</sub>, <i>r</i><sub>2</sub>, and <i>r</i><sub>3</sub>
+  are the roots of
+  2<i>x</i><sup>3</sup> &minus; 10<i>x</i><sup>2</sup> + 6<i>x</i> &minus; 14 = 0,
+  find the value of
+  (<i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub>)
+  + (<i>r</i><sub>1</sub><i>r</i><sub>2</sub><i>r</i><sub>3</sub>).
+</p>
+            <div class="choices-grid">
+               <label class="choice-item"><input type="radio" name="q10"><span>A. &minus;2</span></label>
+               <label class="choice-item"><input type="radio" name="q10"><span>C. 2</span></label>
+               <label class="choice-item"><input type="radio" name="q10"><span>B. &minus;12</span></label>
+               <label class="choice-item"><input type="radio" name="q10" class="correct" checked><span>D. 12</span></label>
+            </div>
+            <details class="explanation-box">
+              <summary class="explanation-toggle">
+                <span>Explanation</span>
+                <svg class="exp-chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              </summary>
+              <div class="explanation-content">
+                For a cubic equation
+  <i>ax</i><sup>3</sup> + <i>bx</i><sup>2</sup> + <i>cx</i> + <i>d</i> = 0,
+  Vieta's Formulas state that the sum of the roots is
+  <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub> + <i>r</i><sub>3</sub>
+  = &minus;<i>b</i>/<i>a</i>
+  = &minus;(&minus;10)/2
+  = 5,
+  and the product of the roots is
+  <i>r</i><sub>1</sub><i>r</i><sub>2</sub><i>r</i><sub>3</sub>
+  = &minus;<i>d</i>/<i>a</i>
+  = &minus;(&minus;14)/2
+  = 7.
+  Adding them gives 5 + 7 = 12.
+              </div>
+            </details>
+          </div>
+        </div>
+
+    </body>
+</html>

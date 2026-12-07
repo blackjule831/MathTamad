@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tamad - Challenges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      /* aspect-ratio: 8.5 / 13; */
+      background-color: #ffffff;
+      container-type: inline-size;
+      overflow-x: hidden;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 5px solid currentColor;
+      border-right: 5px solid currentColor;
+      padding: 3px 5px;
+      line-height: 0.95;
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.1cqw;
+    }
+
+    .logo-badge .top {
+      font-size: 27px;
+    }
+
+    .logo-badge .bottom {
+      font-size: 27px;
+      color: #286344;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      padding: 0 35px;
+      gap: 20px;
+      background-color: #ffffff;
+    }
+
+    header .logo-badge {
+      color: #3a3a3a;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      text-shadow: 2px 2px 3px #aaa;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444444;
+      font-family: Arial, sans-serif;
+      font-size: 19px;
+      font-weight: bold;
+      padding-bottom: 0.2cqw;
+      position: relative;
+    }
+
+    nav a.active {
+      color: #111111;
+    }
+
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -25px;
+      width: 100%;
+      height: 8px;
+      border-radius: 10px;
+      background: #86a696;
+    }
+
+    .profile-icon {
+      width: 55px;
+      height: 55px;
+      border: 2px solid #292820;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444444;
+    }
+
+    .profile-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .hero {
+      min-height: calc(100vh - clamp(56px, 4.7cqw, 72px));
+      background-color: #3f3f3f;
+      padding: 4.5cqw 5cqw 5.5cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-title {
+      line-height: 0.92;
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .hero-title .math {
+      display: block;
+      font-size: 15cqw;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    .hero-title .tamad {
+      display: block;
+      font-size: 11cqw;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      color: #286344;
+      letter-spacing: 0;
+    }
+
+    .hero-graphic {
+      width: 36cqw;
+      height: 36cqw;
+      flex-shrink: 0;
+    }
+
+    .hero-graphic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 5cqw 6cqw 14cqw;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 5cqw;
+      font-weight: 700;
+      color: #4a4a4a;
+      margin-bottom: 4cqw;
+      text-align: center;
+    }
+
+    .term-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5cqw;
+    }
+
+    details.term-item {
+      position: relative;
+    }
+
+    summary.term-card {
+      list-style: none;
+      width: 100%;
+      border-radius: 2cqw;
+      padding: 3.2cqw 4.2cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.18);
+      user-select: none;
+    }
+
+    summary.term-card::-webkit-details-marker {
+      display: none;
+    }
+
+    .term-1 { background-color: #b7352c; }
+    .term-2 { background-color: #ce9639; }
+    .term-3 { background-color: #9ba549; }
+
+    .term-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 6.5cqw;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.2cqw;
+    }
+
+    .term-right {
+      display: flex;
+      align-items: center;
+      gap: 3.2cqw;
+    }
+
+    .chevron {
+      width: 5cqw;
+      height: 5cqw;
+      stroke: #ffffff;
+      stroke-width: 4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .term-card .logo-badge {
+      color: #ffffff;
+    }
+
+    .term-card .logo-badge .top {
+      font-size: 4cqw;
+    }
+
+    .term-card .logo-badge .bottom {
+      font-size: 2.8cqw;
+      color: rgba(0, 0, 0, 0.35);
+    }
+
+    .week-dropdown {
+      position: absolute;
+      top: 13.5cqw;
+      left: 50%;
+      transform: translateX(-55%);
+      width: 42cqw;
+      background-color: #f4efe6;
+      border: 0.3cqw solid #d5cfc2;
+      border-radius: 1.6cqw;
+      box-shadow: 0 1.2cqw 2.8cqw rgba(0, 0, 0, 0.25);
+      z-index: 10;
+      padding: 1.2cqw 3.5cqw 1.2cqw 1.6cqw;
+      max-height: 30cqw;
+      overflow-y: auto;
+    }
+
+    .week-dropdown::-webkit-scrollbar {
+      width: 1.6cqw;
+    }
+
+    .week-dropdown::-webkit-scrollbar-track {
+      background: #e6e0d4;
+      border-radius: 0.8cqw;
+      margin: 1.2cqw 0;
+    }
+
+    .week-dropdown::-webkit-scrollbar-thumb {
+      background: #c7c1b5;
+      border-radius: 0.8cqw;
+    }
+
+    .week-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      border-bottom: 0.2cqw solid #dcd6c8;
+      padding: 1.2cqw 2cqw;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.3cqw;
+      font-weight: 700;
+      color: #4b4842;
+    }
+
+    .week-option:last-child {
+      border-bottom: none;
+    }
+
+    .week-option.selected,
+    .week-option:hover {
+      background-color: #cbc7bc;
+      border-radius: 0.8cqw;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <header>
+      <div class="logo-badge">
+        <span class="top">MATH</span>
+        <span class="bottom">TAMAD</span>
+      </div>
+
+      <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="challenges.html" class="active">CHALLENGES</a>
+        <a href="leaderboard.html">LEADERBOARD</a>
+        <div class="profile-icon" title="User Profile">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+          </svg>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title">
+        <span class="math">MATH</span>
+        <span class="tamad">TAMAD</span>
+      </div>
+
+      <div class="hero-graphic">
+        <img src="logo.png.png" alt="Math Tamad Logo">
+      </div>
+    </section>
+
+    <main>
+      <h1 class="section-heading">Are you ready for challenges?</h1>
+
+      <div class="term-list">
+
+        <details class="term-item" name="terms">
+          <summary class="term-card term-1">
+            <span class="term-label">TERM 1</span>
+            <div class="term-right">
+              <svg class="chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              <div class="logo-badge">
+                <span class="top">MATH</span>
+                <span class="bottom">TAMAD</span>
+              </div>
+            </div>
+          </summary>
+
+          <div class="week-dropdown">
+            <a href="term1-week1.html" class="week-option">WEEK 1</a>
+            <a href="term1-week2.html" class="week-option">WEEK 2</a>
+            <a href="term1-week3.html" class="week-option">WEEK 3</a>
+            <a href="term1-week4.html" class="week-option">WEEK 4</a>
+            <a href="term1-week5.html" class="week-option">WEEK 5</a>
+            <a href="term1-week6.html" class="week-option">WEEK 6</a>
+            <a href="term1-week7.html" class="week-option">WEEK 7</a>
+            <a href="term1-week8.html" class="week-option">WEEK 8</a>
+          </div>
+        </details>
+
+        <details class="term-item" name="terms">
+          <summary class="term-card term-2">
+            <span class="term-label">TERM 2</span>
+            <div class="term-right">
+              <svg class="chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              <div class="logo-badge">
+                <span class="top">MATH</span>
+                <span class="bottom">TAMAD</span>
+              </div>
+            </div>
+          </summary>
+
+          <div class="week-dropdown">
+            <a href="term2-week1.html" class="week-option">WEEK 1</a>
+            <a href="term2-week2.html" class="week-option">WEEK 2</a>
+            <a href="term2-week3.html" class="week-option">WEEK 3</a>
+            <a href="term2-week4.html" class="week-option">WEEK 4</a>
+            <a href="term2-week5.html" class="week-option">WEEK 5</a>
+            <a href="term2-week6.html" class="week-option">WEEK 6</a>
+            <a href="term2-week7.html" class="week-option">WEEK 7</a>
+            <a href="term2-week8.html" class="week-option">WEEK 8</a>
+          </div>
+        </details>
+
+        <details class="term-item" name="terms">
+          <summary class="term-card term-3">
+            <span class="term-label">TERM 3</span>
+            <div class="term-right">
+              <svg class="chevron" viewBox="0 0 24 24"><polyline points="4 8 12 16 20 8"/></svg>
+              <div class="logo-badge">
+                <span class="top">MATH</span>
+                <span class="bottom">TAMAD</span>
+              </div>
+            </div>
+          </summary>
+
+            <div class="week-dropdown">
+                <a href="term3-week1.html" class="week-option">WEEK 1</a>
+                <a href="term3-week2.html" class="week-option">WEEK 2</a>
+                <a href="term3-week3.html" class="week-option">WEEK 3</a>
+                <a href="term3-week4.html" class="week-option">WEEK 4</a>
+                <a href="term3-week5.html" class="week-option">WEEK 5</a>
+                <a href="term3-week6.html" class="week-option">WEEK 6</a>
+                <a href="term3-week7.html" class="week-option">WEEK 7</a>
+                <a href="term3-week8.html" class="week-option">WEEK 8</a>
+            </div>  
+
+
+        </details>
+        </div>
+
+    </main>
+  </div>    
+</body>
+</html>
